@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>التطبيق</title>
+<link id="mf" rel="manifest"><meta name="theme-color" content="#0b0b0b">
+<link id="ic" rel="icon" href=""><link id="ai" rel="apple-touch-icon" href="">
+<style>
+:root{--bg:#0b0b0b;--fg:#f5c542;--ac:#f5c542;--cd:#1a1608;--t:#fff}
+[data-t="2"]{--bg:#fff;--fg:#1b7f3b;--ac:#1b7f3b;--cd:#eef7f0;--t:#14301c}
+[data-t="3"]{--bg:#fff;--fg:#ff6a00;--ac:#e2231a;--cd:#fff1e6;--t:#4a1a00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Tahoma,'Segoe UI',sans-serif;padding-bottom:110px}
+button,input,select,textarea{font:inherit}input,select,textarea{width:100%;margin:5px 0;padding:11px;border-radius:12px;border:1px solid var(--ac);background:var(--cd);color:var(--t)}
+button{cursor:pointer}.b{background:var(--ac);color:var(--bg);border:0;border-radius:14px;padding:11px 16px;font-weight:700;margin:4px 0}.b.r{background:#c0392b;color:#fff}
+#pg{padding:12px;max-width:700px;margin:auto}h2{margin:8px 0}.card{background:var(--cd);border-radius:18px;padding:12px;margin:10px 0;color:var(--t)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.vb{background:var(--ac);color:var(--bg);border:0;border-radius:50%;width:42px;height:42px;font-size:20px}
+.ln{transition:background .15s;border-radius:12px}.hl{background:var(--ac)!important;color:var(--bg)!important;outline:3px solid var(--ac)}.hl *{color:var(--bg)!important}
+.des{font-size:13px;text-align:center;padding:8px;background:var(--cd);border-radius:12px;margin-bottom:8px}.des a{color:var(--ac);font-weight:700}
+.nav{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:0;right:0;width:calc(100% - 20px);max-width:680px;margin:0 auto;display:flex;justify-content:space-around;background:var(--cd);border-radius:40px;padding:8px 4px;box-shadow:0 4px 22px #0008;z-index:50;border:1px solid #d4a01755;transform:translateZ(0)}
+.nb{flex:1;min-width:0;padding:0;background:none;border:0;color:var(--fg);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px}.nb i{width:38px;height:38px;border-radius:50%;border:2.5px solid #d4a017;display:grid;place-items:center;font-style:normal;font-size:20px}.nb.on i{background:#d4a01733}
+.bar{display:flex;justify-content:space-between;align-items:center;background:var(--cd);border-radius:30px;padding:8px 12px;position:sticky;top:6px;z-index:5;box-shadow:0 3px 12px #0006}.tot{background:#fff;color:#1b7f3b;border:0;border-radius:22px;padding:9px 16px;font-weight:800}
+.pn{background:none;border:0;color:var(--fg);font-weight:700}
+.it{display:flex;align-items:center;gap:8px;background:var(--cd);color:var(--t);border-radius:16px;padding:7px;margin:7px 0;overflow:hidden;min-width:0;border:1px solid #d4a01733;box-shadow:0 2px 8px #0003}.it img,.ic{width:58px;height:58px;border-radius:12px;flex:none}.it img{object-fit:cover}.ic{display:grid;place-items:center;font-size:28px;background:var(--bg)}.mid{flex:1;min-width:0;font-size:13px;line-height:1.4;overflow-wrap:anywhere}.mid>b{display:block;font-size:14px}.mid small{display:block;font-size:11.5px}.mid .pr{color:var(--fg);font-weight:700}.mid .cd{font-size:11px}.bc{display:flex;flex-direction:column;gap:2px;flex:none}.it .b{padding:7px 11px;font-size:13px;margin:2px 0;flex:none;border-radius:12px;text-align:center;text-decoration:none}a.b{display:inline-block}
+.q{display:flex;align-items:center;gap:5px;flex:none}.q b{min-width:14px;text-align:center}.q button{width:30px;height:30px;border-radius:50%;border:0;background:var(--ac);color:var(--bg);font-size:18px;font-weight:700;padding:0}
+.st b{color:#888;cursor:pointer;font-size:16px}.st b.on{color:#f5a623}.hr{cursor:pointer;color:#888;font-size:17px}.hr.on{color:#e2231a}
+.badge{background:#f5a623;color:#000;border-radius:10px;padding:1px 8px;font-size:11px}.xb{background:var(--ac);color:var(--bg);text-align:center;border-radius:30px;padding:8px;margin:14px 0 4px;font-weight:700}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:8px}.big .b{margin:0;padding:16px 8px}
+#sp{position:fixed;inset:0;background:#000;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}#sp .lg{width:150px;height:150px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#e2231a;font-weight:800;font-size:26px;text-align:center;overflow:hidden}#sp img{width:100%;height:100%;object-fit:cover}
+.dots span{display:inline-block;width:14px;height:14px;margin:4px;border-radius:50%;background:#f5c542;animation:d 1s infinite}.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}@keyframes d{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-12px);opacity:1}}
+#mdl{position:fixed;inset:0;background:#000a;z-index:90;display:none;align-items:center;justify-content:center;padding:16px}#mdl>div{background:var(--bg);color:var(--fg);border:2px solid var(--ac);border-radius:20px;padding:16px;max-width:460px;max-height:85vh;overflow:auto;width:100%}
+#wt{position:fixed;inset:0;z-index:150;background:var(--bg);color:var(--fg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;text-align:center;font-size:22px;font-weight:700;line-height:1.7}
+#ts{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:var(--ac);color:var(--bg);padding:10px 18px;border-radius:20px;z-index:120;display:none;font-weight:700;max-width:90%;text-align:center}
+.cd{font-weight:800;color:#e2231a;direction:rtl}small{opacity:.8}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.hi{width:100%;border-radius:14px;margin:6px 0;max-height:240px;object-fit:cover}
+#fbar{position:fixed;top:0;left:0;right:0;z-index:200;display:none;padding:10px 14px;font-size:13px;font-weight:700;text-align:center;line-height:1.7;cursor:pointer}#fbar.er{background:#c0392b;color:#fff}#fbar.ok{background:#1b7f3b;color:#fff}
+/* ===== مقاسات الخط والعرض ===== */
+html,body{max-width:100%;overflow-x:hidden}
+body,input,select,textarea,small,.mid,.mid>b,.mid small,.mid .cd,.des,.badge,.xb,#fbar,#ts,#wt,.cd{font-size:15px!important;line-height:1.6!important}
+h1,h2,h3{font-size:20px!important;line-height:1.6!important}
+button,a.b,.b,.it .b,.q button,.tot,.pn,.nb{font-size:15px!important;font-weight:700!important;line-height:1.6!important}
+#pg{max-width:100%!important;padding:16px!important;overflow-wrap:anywhere}
+
+:root{--gl:#d4a017;--gl2:#ffe58a}[data-t="2"]{--gl:#1b7f3b;--gl2:#7be0a0}[data-t="3"]{--gl:#e2231a;--gl2:#ff9a3d}
+body{padding-top:52px}
+@keyframes gl{0%,100%{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gl),0 0 10px 3px var(--gl)}50%{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gl2),0 0 20px 6px var(--gl2)}}
+@keyframes gl2{0%,100%{box-shadow:0 0 5px var(--gl)}50%{box-shadow:0 0 14px 2px var(--gl2)}}
+.b,.tot,.pn,.q button,.nb i,.lgb{border:2px solid var(--gl2)!important;animation:gl 2.4s ease-in-out infinite}
+.nb i{border-color:var(--gl)!important}.nav{border-color:var(--gl)}
+.card,.des,.xb,.it,input,select,textarea,.top h2,.cd,#wt>div{border:2px double var(--gl)!important;animation:gl2 3s ease-in-out infinite}
+.top h2{display:inline-block;padding:2px 14px;border-radius:14px}
+.bk{border:3px double var(--gl2)!important}.bk::before{content:"✦ ✦ ✦";display:block;text-align:center;color:var(--gl2);font-size:14px}
+.big{gap:16px}.row{gap:12px}.q button{width:34px;height:34px}
+#sp .lg{transition:transform .6s}#sp.up .lg{transform:translateY(-8px) scale(.85)}#sp.up .dots{display:none}
+#gt{display:none;width:100%;max-width:420px;padding:0 20px}#sp.up #gt{display:block;animation:fi .7s}@keyframes fi{from{opacity:0;transform:translateY(60px)}}
+.gc{background:#1a1608;border-radius:22px;padding:18px;border:2px double var(--gl)}.gb{width:100%;margin:10px 0!important;padding:20px 10px!important;font-size:19px!important}
+.lgb{position:fixed;top:8px;left:8px;z-index:170;padding:6px 14px;border-radius:22px;font-size:18px!important}
+#sp{background:var(--bg)!important;color:var(--t)}.gc{background:var(--cd)!important;color:var(--t)}.gc .ln{color:var(--t)!important}#mdl{z-index:160}html[dir=ltr] .cd{direction:ltr}
+
+#sp .lg{background:transparent!important;overflow:visible!important;filter:drop-shadow(0 0 8px var(--gl))}#sp .lg img{width:100%;height:100%}
+#sp.up{justify-content:flex-start;gap:0;padding-top:48px}#sp.up .lg{transform:none;animation:rise .9s ease-out}@keyframes rise{from{transform:translateY(170px)}}
+#rp{display:none;width:100%;max-width:380px;height:70px;overflow:visible}#sp.up #rp{display:block;transform-origin:50% 0;position:relative;z-index:2;pointer-events:none}
+#sp.up #gt{transform-origin:50% 0;animation:fi .7s .9s both,sw 4s 2.8s ease-in-out infinite}@keyframes sw{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
+.rp1{stroke:var(--gl);stroke-width:7;fill:none;vector-effect:non-scaling-stroke}.rp2{stroke:var(--gl2);stroke-width:7;stroke-dasharray:4 9;fill:none;vector-effect:non-scaling-stroke}
+.clk{width:70px;height:70px;border-radius:50%;position:relative;flex:none}.clk::before{content:"";position:absolute;left:calc(50% - 5px);top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:var(--gl)}.clk::after{content:"";position:absolute;left:calc(50% - 1.5px);bottom:50%;width:3px;height:28px;background:var(--gl);transform-origin:50% 100%;animation:tk 60s steps(60) infinite}@keyframes tk{to{transform:rotate(360deg)}}
+.xb2{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;padding:0!important}#wt{position:fixed}
+#mdl{z-index:130}.xb2{width:auto!important;height:auto!important;border-radius:14px!important;padding:8px 14px!important}
+#rp path{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+#rp .kn{stroke:var(--gl);stroke-width:22}#rp .kc{stroke:var(--gl2);stroke-width:9}
+#rp g{transform-origin:50px 0;transform-box:view-box}
+#rp g{transform:scaleY(0)}
+#sp .lg{position:relative;z-index:3}
+#sp.up #gt{position:relative;z-index:1;opacity:0;animation:none}
+#sp.up.p0 #gt{animation:fall .8s .3s cubic-bezier(.5,0,.9,.6) both}
+@keyframes fall{from{opacity:0;transform:translateY(-170px) scale(.5)}25%{opacity:1}to{opacity:1;transform:translateY(90px)}}
+#sp.up.p1 #gt{opacity:1;transform:translateY(90px)}
+#sp.p1 #rp g{animation:grab .25s ease-in both}
+@keyframes grab{from{transform:scaleY(0)}to{transform:scaleY(2.286)}}
+#sp.up.p2 #gt{opacity:1;animation:lift .45s ease-out both}
+@keyframes lift{from{transform:translateY(90px)}to{transform:translateY(0)}}
+#sp.p2 #rp g{animation:pull .45s ease-out both}
+@keyframes pull{from{transform:scaleY(2.286)}to{transform:scaleY(1)}}
+#sp.up.p3 #gt,#sp.up.p4 #gt,#sp.up.p5 #gt{opacity:1}
+#sp.p3 #rp g{animation:back .35s ease-in both}
+@keyframes back{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+#sp.p3 .gc{animation:flo .4s .35s ease-in both}
+@keyframes flo{to{transform:perspective(900px) rotateY(90deg)}}
+#sp.p4 .gc{animation:fli .4s ease-out both}
+#sp.up.p4 #gt{animation:drop .5s ease-in both}
+@keyframes drop{from{transform:translateY(0)}to{transform:translateY(90px)}}
+@keyframes fli{from{transform:perspective(900px) rotateY(-90deg)}}
+#sp.p5 #rp g{animation:tie .3s cubic-bezier(.6,0,1,.6) both}
+@keyframes tie{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+#sp.p5 #rp .hit{animation:hit .4s .3s ease-out}
+#sp.p5 .gc{animation:tk .3s .3s}
+@keyframes tk{25%{transform:translateY(10px) scale(.97)}60%{transform:translateY(-4px)}}
+#rp .hit{stroke:var(--gl);stroke-width:20;opacity:0}
+@keyframes hit{from{stroke-width:20;opacity:.9}to{stroke-width:68;opacity:0}}
+#g1{text-align:center;padding:22px 6px;font-size:22px;font-weight:800}
+#wn{margin-top:14px;padding:10px;font-size:28px;color:var(--gl);border:2px dashed var(--gl);border-radius:14px;overflow-wrap:anywhere}
+#g2,#sp.two #g1{display:none}#sp.two #g2{display:block}
+</style>
+</head><body><div id="rcp"></div>
+<div id="sp"><div class="lg" id="spl"></div><div class="dots"><span></span><span></span><span></span></div><svg id="rp" viewBox="0 0 100 40" preserveAspectRatio="none"><g class="r1"><path class="rp1" d="M50 0L8 40"/><path class="rp2" d="M50 0L8 40"/><path class="kn" d="M8 40h.01"/><path class="kc" d="M8 40h.01"/></g><path class="hit h1" d="M8 40h.01"/><g class="r2"><path class="rp1" d="M50 0L92 40"/><path class="rp2" d="M50 0L92 40"/><path class="kn" d="M92 40h.01"/><path class="kc" d="M92 40h.01"/></g><path class="hit h2" d="M92 40h.01"/></svg><div id="gt"><div class="gc"><div id="g1"><div id="wl">أهلا ومرحبا بكم في</div><div id="wn"></div></div><div id="g2"><button class="b gb" onclick="enterC();if(ACC&&adm())locAsk()">🍽 دخول كزبون</button><button class="b gb" onclick="enterA()">🛡 دخول كمشرف</button><button class="b gb" id="gi" onclick="instG()">⬇ تثبيت التطبيق</button><div class="ln" style="text-align:center;margin-top:8px;font-size:13px">هذا التطبيق بتصميم زياد ربيع و <a href="tel:01277616737" style="text-decoration:underline">01277616737</a></div></div></div></div></div><button class="b lgb" onclick="lgm()" style="line-height:1.1;border-radius:16px">🌐<br><small style="font-size:11px">اللغة</small></button><div id="pg"></div><div class="nav" id="nv"></div><div id="mdl"></div><div id="ts"></div><div id="wt"></div><div id="fbar" onclick="this.style.display='none'"></div><button class="b" id="bkA" onclick="backAdm()" style="display:none;position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:60;margin:0;padding:8px 14px">↩ رجوع للمشرف</button>
+<script>
+const $=s=>document.querySelector(s),E=s=>(s+'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),uid=()=>Math.random().toString(36).slice(2,8),now=()=>Date.now(),V=id=>($('#'+id)||{}).value||'';
+const ph=(e,c)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" fill="${c}"/><text x="100" y="130" font-size="90" text-anchor="middle">${e}</text></svg>`);
+function seed(){const t=now();return{branches:[{id:'main',name:'الفرع الرئيسي',num:'1',pass:'',token:'',chat:'',lat:null,lng:null,fee:0,admins:[]}],admins:[],
+menu:[['كشري عادي',25,'🍜','#7a2e0e'],['كشري سوبر',40,'🍲','#8a3a10'],['كشري كبير',55,'🥘','#6a2a08'],['طاجن مكرونة بشاميل',60,'🍝','#5a3a1a'],['طاجن رز معمر',45,'🍚','#664'],['أم علي',35,'🍮','#7a4a2a']].map(a=>({id:uid(),b:'main',name:a[0],price:a[1],img:ph(a[2],a[3])})),
+extras:[['شطة',0,'🌶️','#a22'],['صلصة زيادة',5,'🥫','#b33'],['بصل مقرمش',7,'🧅','#a70']].map(a=>({id:uid(),b:'main',name:a[0],price:a[1],img:ph(a[2],a[3])})),
+offers:[{id:uid(),b:'main',name:'عرض العيلة',desc:'٣ كشري كبير + ٣ مشروب',price:150,img:ph('👨‍👩‍👧','#356'),end:t+((24+9)*60+5)*60000+20000},{id:uid(),b:'main',name:'عرض الصحاب',desc:'٢ طاجن + ٢ أم علي',price:130,img:ph('🎉','#563'),end:t+2*864e5}],
+coupons:[{id:uid(),b:'main',code:'ZEAM10',exp:t+30*864e5,pct:10,max:10,used:0}],home:{imgs:[],texts:[]},orders:[],bk:[],nm:[],otp:false,blk:[],cus:[],od:[],tables:[1,2,3,4,5,6].map(n=>({id:'t'+n,b:'main',name:'ترابيزة '+n,seats:4})),stats:{},favs:[],my:{},rate:{},cn:0,off:{},icon:'',appName:'كشري الزعيم أنس',appNameEn:'Koshary Al-Zaeem Anas',cust:{n:'',p:''}}}
+let OLD=(()=>{try{return JSON.parse(localStorage.getItem('zr')||'null')}catch(e){return null}})(),D=Object.assign(seed(),OLD||{}),S={p:'home',ph:'',cb:'main',cart:{},cpn:null,loc:null,f:{},img:'',edit:null,sub:'',adm:null,th:(()=>{try{return localStorage.getItem('zr_th')||'2'}catch(e){return'2'}})(),me:null};
+if(S.th!='1'&&S.th!='2')S.th='2';D.my=D.my||{};Object.keys(D.rate||{}).forEach(i=>{const r=D.rate[i];if(r&&r.my){D.my[i]=r.my;delete r.my}});
+let DB=null,FS={},FBM='',FBOK=0,FU,FUU=null;
+const sv=r=>{fbPush();if(r!==0)R()};
+const br=id=>D.branches.find(x=>x.id==id),cur=()=>br(S.cb)||D.branches[0],L=(k,b=S.cb)=>D[k].filter(x=>x.b==b),J=n=>Number(n)||0;
+function toast(t){const e=$('#ts');e.textContent=T(t);e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)}
+function mdl(h){const m=$('#mdl');if(!h){m.style.display='none';return}m.innerHTML='<div>'+h+'</div>';m.style.display='flex';tr(m)}
+const INFO=`<h2>ازاي تطلب؟</h2><p class="ln">١- اضغط على زر المنيو، واختار الاصناف بزرار زائد. المجموع بيظهر فوق على الشمال.</p><p class="ln">٢- اضغط على المجموع، اكتب اسمك ورقم تليفونك.</p><h2>ازاي ترسل موقعك؟</h2><p class="ln">اضغط ارسال الموقع وهيتبعت لوحده، او اضغط العنوان واكتبه بايدك. لازم تختار واحد على الاقل.</p><h2>ازاي تثبت الطلب؟</h2><p class="ln">بعد التأكيد اضغط تثبيت الطلب. هتلاقيه في الطلبات المثبتة جوه المنيو، تدوس عليه وتأكد تطلبه تاني بسرعة.</p>`;
+// ---------- icon / manifest
+function mkIcon(img){const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#fff';x.beginPath();x.arc(256,256,240,0,7);x.fill();
+if(img){x.save();x.beginPath();x.arc(256,256,212,0,7);x.clip();const k=424/Math.min(img.width,img.height);x.drawImage(img,256-img.width*k/2,256-img.height*k/2,img.width*k,img.height*k);x.restore()}else{x.fillStyle='#1b7f3b';x.font='bold 90px Tahoma';x.textAlign='center';{const w=(AN()||'').split(' '),h=Math.ceil(w.length/2);x.fillText(w.slice(0,h).join(' '),256,250);x.fillText(w.slice(h).join(' '),256,360)}}x.strokeStyle='#1b7f3b';x.lineWidth=28;x.beginPath();x.arc(256,256,226,0,7);x.stroke();return c.toDataURL('image/png')}
+function applyIcon(){document.title=AN()||'';const go=u=>{$('#ic').href=u;$('#ai').href=u;const s=$('#spl');s.innerHTML='<img src="'+u+'">';{const m={name:AN(),short_name:AN(),start_url:location.href.split('#')[0],display:'standalone',background_color:'#ffffff',theme_color:'#1b7f3b',lang:LG,dir:LG=='en'?'ltr':'rtl',icons:[{src:u,sizes:'512x512',type:'image/png',purpose:'any'}]};$('link[rel=manifest]').href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}))}};
+if(D.icon){const i=new Image;i.onload=()=>go(mkIcon(i));i.src=D.icon}else go(mkIcon())}
+function up(i){const f=i.files[0];if(!f)return;const r=new FileReader;r.onload=()=>{const im=new Image;im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,420/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.img=c.toDataURL('image/jpeg',.7);toast('تم اختيار الصورة')};im.src=r.result};r.readAsDataURL(f)}
+// ---------- helpers
+const avg=id=>{const r=D.rate[id];return r&&r.c?r.s/r.c:0};
+function rt(id,n){const r=D.rate[id]||(D.rate[id]={s:0,c:0}),m=D.my[id]||0;if(m)r.s-=m;else r.c++;D.my[id]=n;r.s+=n;sv()}
+function fv(id){const i=D.favs.indexOf(id);i<0?D.favs.push(id):D.favs.splice(i,1);sv()}
+const stars=id=>{const m=D.my[id]||0,a=avg(id);return`<span class="st">${[1,2,3,4,5].map(n=>`<b class="${n<=m?'on':''}" onclick="rt('${id}',${n})">★</b>`).join('')}</span> <small>${a?a.toFixed(1):'جديد'}</small> <b class="hr ${D.favs.includes(id)?'on':''}" onclick="fv('${id}')">♥</b>`};
+const pr=p=>p>0?p+' ج':'مجاني';
+const chg=(id,d)=>{S.cart[id]=Math.max(0,(S.cart[id]||0)+d);R()};
+const pool=()=>[...L('menu'),...L('extras'),...L('offers')];
+const lines=()=>Object.entries(S.cart).map(([id,q])=>{const om=S.p=='offers'||(S.p=='co'&&S.om),x=(om?L('offers'):[...L('menu'),...L('extras')]).find(y=>y.id==id);return x&&q>0?{n:x.name,q,p:x.price}:null}).filter(Boolean);
+const sub=()=>lines().reduce((a,l)=>a+l.q*l.p,0),cv=c=>c.b==S.cb&&c.exp>now()&&c.used<c.max,cpn=()=>S.om?null:D.coupons.find(c=>c.id==S.cpn&&cv(c));
+const disc=()=>{const c=cpn();return c?Math.round(sub()*c.pct/100):0};
+const fee=()=>J(cur().fee),tot=()=>lines().length?sub()-disc()+fee():0;
+const hav=(a,b,c,d)=>{const r=x=>x*Math.PI/180,h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const gerr=()=>toast('الموقع غير مفعل، فعّل الموقع من اعدادات المتصفح');
+function geo(cb,er){if(!navigator.geolocation){er&&er();return}navigator.geolocation.getCurrentPosition(p=>cb({lat:p.coords.latitude,lng:p.coords.longitude,t:now()}),()=>er&&er(),{enableHighAccuracy:true,timeout:20000,maximumAge:60000})}
+function openMap(){const m=S.me,u=m?`https://www.google.com/maps/search/?api=1&query=${m.lat},${m.lng}`:'https://www.google.com/maps';if(!window.open(u,'_blank'))location.href=u;if(!m)geo(p=>{S.me=p;if(S.p=='loc'&&!sp)R()})}
+function nearest(){const m=S.me;if(!m)return;const bs=D.branches.filter(b=>b.lat!=null);if(!bs.length)return;bs.sort((a,b)=>hav(m.lat,m.lng,a.lat,a.lng)-hav(m.lat,m.lng,b.lat,b.lng));S.cb=bs[0].id}
+// ---------- telegram
+async function tg(b,text,kb){const B=br(b);if(!B||!B.token||!B.chat)return 0;try{const r=await fetch(`https://api.telegram.org/bot${B.token}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:B.chat,text,parse_mode:'HTML',disable_web_page_preview:true,reply_markup:kb})});return(await r.json()).ok}catch(e){return 0}}
+async function sendO(o){const B=br(o.b)||D.branches[0],kb=[[{text:'✅ تم',callback_data:'d:'+o.id.slice(1)}],[{text:'🧾 ابعت صورة الفاتورة',callback_data:'v:'+o.id.slice(1)}],[{text:'🚫 حظر الرقم',callback_data:'x:'+o.id.slice(1)}]],l=o.loc?`https://www.google.com/maps/dir/?api=1&destination=${o.loc.lat},${o.loc.lng}`:'';if(l)kb.push([{text:'📍 المسافة بيني وبين الزبون',url:l}]);
+const t=(D.orders.some(x=>x.id!=o.id&&x.st!='pinned')?'':'🆕 <b>زبون جديد - أول طلب</b>\n')+`${o.of?'🎁 <b>طلب عرض':'🧾 <b>طلب عادي'} ${o.id}</b>\n🏪 ${E(B.name)}\n━━━━━━━━━━\n👤 الاسم: <b>${E(o.name)}</b>\n📞 الهاتف: <code>${E(o.phone)}</code>\n`+(o.for=='other'?`🎁 الطلب لشخص تاني — اللي طلب: ${E(o.ord||'')}\n📞 رقم المستلم: <code>${E(o.rp||'')}</code>\n`:'')+(o.addr?`🏠 العنوان: ${E(o.addr)}\n`:'')+(l?`📍 الموقع: <a href="${l}">اضغط لعرض الموقع والمسافة</a>\n`:'')+`━━━━━━━━━━\n🍽 <b>الطلبات:</b>\n`+o.items.map(i=>`▪️ ${E(i.n)}  ×${i.q}  =  ${i.q*i.p} ج`).join('\n')+`\n━━━━━━━━━━\n`+(o.disc?`💵 قبل الخصم: ${o.sub} ج\n🎟 الخصم (${E(o.cp)}): -${o.disc} ج\n`:'')+(o.fee?`🛵 سعر التوصيل: ${o.fee} ج\n`:'')+`✅ <b>الاجمالي: ${o.total} ج</b>`;
+putOd(o);o.st=(await tg(o.b,t,{inline_keyboard:kb}))?'sent':'fail';if(o.st=='sent'&&!o.cm){o.cm=1;sendMsg(o.phone,{from:'a',txt:'📩 تم استلام طلبك '+o.id+'، سيتم ارسال طلبك'})}putOd(o);sv()}
+const PV={};
+async function poll(){const bs=new Set([...D.orders.filter(o=>o.st=='sent').map(o=>o.b),...D.bk.filter(k=>k.p==S.ph&&k.st=='new').map(k=>k.b),...Object.keys(PV)]);
+for(const b of bs){const B=br(b);if(!B||!B.token)continue;const U=`https://api.telegram.org/bot${B.token}/`;try{const r=await(await fetch(U+`getUpdates?offset=${D.off[b]||0}&timeout=0&allowed_updates=["callback_query","message"]`)).json();
+for(const u of r.result||[]){D.off[b]=u.update_id+1;const c=u.callback_query,m=u.message;
+if(c&&c.data){const k=c.data[0],id=c.data.slice(2);
+if(k=='d'){const o=D.orders.find(x=>x.b==b&&x.id=='#'+id);if(o){if(o.st!='done')sendMsg(o.phone,{from:'a',txt:'✅ طلبك بيتجهز '+(o.addr?'وهيتبعتلك على العنوان: '+o.addr:'وهيوصلك على الموقع اللي اخترته')});o.st='done'}fetch(U+`answerCallbackQuery?callback_query_id=${c.id}&text=تم`)}
+else if(k=='v'){PV[b]=id;fetch(U+`answerCallbackQuery?callback_query_id=${c.id}`);tg(b,'🧾 ابعت دلوقتي صورة الفاتورة هنا')}
+else if(k=='x'){const o=D.orders.find(x=>x.b==b&&x.id=='#'+id);if(o&&DB&&!D.blk.includes(o.phone)){D.blk=[...D.blk,o.phone];FS.blk=JSON.stringify(D.blk);DB.collection('appData').doc('blk').set({j:FS.blk,u:now()})}fetch(U+`answerCallbackQuery?callback_query_id=${c.id}&text=تم الحظر`)}
+else if(k=='k'){bkOk(id);fetch(U+`answerCallbackQuery?callback_query_id=${c.id}&text=تم`)}}
+else if(m&&m.photo&&PV[b]){const id=PV[b];delete PV[b];tgInv(b,U,m.photo[m.photo.length-1].file_id,id)}}
+if((r.result||[]).length){sv(0);if(!sp)R()}}catch(e){}}}
+let pl=0;setInterval(async()=>{if(pl)return;pl=1;try{D.orders.filter(o=>o.pre&&o.pre<=now()).forEach(o=>{o.pre=0;snd(o)});D.orders.filter(o=>o.w&&o.st=='fail').forEach(snd);await poll()}finally{pl=0}},1000);
+let sp=0;function stopV(){}
+const hd=t=>`<div class="top"><h2 class="ln">${t}</h2></div>`;
+// ---------- cards
+function card(x){const q=S.cart[x.id]||0;return`<div class="it ln" data-say="${E(x.name)}، ${x.price>0?'السعر '+x.price+' جنيه':'مجاني'}${x.desc?'، '+E(x.desc):''}"><img src="${x.img}"><div class="mid"><b>${E(x.name)}</b>${x.desc?`<small>${E(x.desc)}</small>`:''}<span class="pr">${pr(x.price)}</span>${x.top?' <span class="badge">الأكثر تقييما</span>':''}${x.end?`<div class="cd" data-p="1" data-end="${x.end}">العرض ينتهي بعد ${cdTxt(x.end)}</div>`:''}<div>${stars(x.id)}</div></div><div class="q"><button onclick="chg('${x.id}',1)">+</button><b>${q}</b><button onclick="chg('${x.id}',-1)">−</button></div></div>`}
+const cdTxt=e=>{let s=Math.max(0,Math.floor((e-now())/1000));const d=Math.floor(s/86400);s%=86400;return`${d} يوم و ${Math.floor(s/3600)} ساعات و ${Math.floor(s%3600/60)} دقايق و ${s%60} ثانية`};
+// ---------- pages
+const P={};
+const phb=()=>S.ph?'':`<div class="card"><p class="ln">اكتب رقم تليفونك عشان نظهرلك طلباتك ومفضلتك المحفوظة.</p><input id="ph" type="tel" placeholder="رقم التليفون"><button class="b" style="width:100%" onclick="setPh(V('ph'))">عرض بياناتي</button></div>`;
+P.home=()=>`<div class="des ln">هذا التطبيق بتصميم زياد ربيع و <a href="tel:01277616737" style="text-decoration:underline">01277616737</a></div>${hd(E(AN()))}${ACC?`<div class="card bk ln">👤 ${E(ACC.n)} — 📞 ${E(ACC.p)}</div>`:''}
+<div class="card"><b>سمة العرض</b><div class="row" style="flex-wrap:nowrap"><button class="b" onclick="th(1)">⚫ أسود وذهبي</button><button class="b" onclick="th(2)">🟢 أبيض وأخضر</button></div></div>
+${D.home.imgs.length?`<div style="display:flex;overflow-x:auto;gap:10px;scroll-snap-type:x mandatory">${D.home.imgs.map(i=>`<img class="hi" style="flex:0 0 90%;width:90%;scroll-snap-align:center" src="${i.u}">`).join('')}</div>`:''}${D.home.texts.map(t=>`<div class="card ln">${E(t.t)}</div>`).join('')}
+<div class="big">${D.tbOn?`<button class="b" onclick="go('book')">🪑 احجز ترابيزة</button>`:''}<button class="b" onclick="go('chat')">💬 الشات${cUn()?' 🔴'+cUn():''}</button><button class="b" onclick="go('ord')">📦 طلباتي (${D.orders.length})</button><button class="b" onclick="go('fav')">♥ المفضلة</button>${window.dp?'<button class="b" onclick="inst()">⬇ تثبيت التطبيق</button>':''}</div>
+<div class="card">${INFO}</div>`;
+P.menu=()=>{let m=L('menu').map(x=>({...x,a:avg(x.id)})).sort((a,b)=>b.a-a.a);if(m[0]&&m[0].a>=4)m[0].top=1;const e=L('extras');
+return`<div class="bar"><button class="pn" onclick="go('pin')">📌 الطلبات المثبتة</button><button class="tot" onclick="co()">${tot()} ج 🛒</button></div>${hd('المنيو')}${m.map(card).join('')||'<p>لا يوجد اصناف</p>'}
+${e.length?`<div class="xb ln">✨ الاضافات</div>`+e.map(x=>card({...x,price:x.price})).join(''):''}`};
+P.offers=()=>`<div class="bar"><button class="pn" onclick="go('pin')">📌 الطلبات المثبتة</button><button class="tot" onclick="co()">${tot()} ج 🛒</button></div>`+hd('العروض')+(L('offers').map(card).join('')||'<p class="ln">لا توجد عروض حاليا</p>');
+P.fav=()=>hd('المفضلة')+phb()+(pool().filter(x=>D.favs.includes(x.id)).map(card).join('')||'<p class="ln">لسه مضفتش حاجة للمفضلة، دوس على القلب جنب اي صنف.</p>');
+P.loc=()=>{const c=cur(),m=S.me,bs=D.branches,pt=c.lat!=null?[c.lat,c.lng]:m?[m.lat,m.lng]:null;
+return hd('الموقع')+`<div class="it ln" data-say="موقعك الحالي. دوس فتح لفتح الخريطة"><div class="ic">📍</div><div class="mid"><b>موقعك الحالي</b><small>${m?m.lat.toFixed(4)+' ، '+m.lng.toFixed(4):'جاري تحديد موقعك...'}</small></div><button class="b" onclick="openMap()">فتح</button></div>`+
+(pt?`<iframe style="width:100%;height:220px;border:0;border-radius:16px;margin:6px 0" src="https://www.openstreetmap.org/export/embed.html?bbox=${pt[1]-.01},${pt[0]-.01},${pt[1]+.01},${pt[0]+.01}&layer=mapnik&marker=${pt[0]},${pt[1]}"></iframe>`:'')+
+bs.map(b=>`<div class="it ln" data-say="فرع ${E(b.name)}"><div class="ic">🏪</div><div class="mid"><b>${E(b.name)} ${b.id==S.cb?'✅':''}</b><small>${b.lat!=null?(m?'المسافة: '+hav(m.lat,m.lng,b.lat,b.lng).toFixed(1)+' كم':'موقع الفرع محدد'):'لم يحدد موقع هذا الفرع'}</small></div><div class="bc"><button class="b" onclick="S.cb='${b.id}';S.cart={};R()">اختار الفرع</button>${b.lat!=null?`<a class="b" target="_blank" href="https://www.google.com/maps/dir/?api=1&destination=${b.lat},${b.lng}">اتجاهات</a>`:''}</div></div>`).join('')};
+P.co=()=>{const l=lines(),cs=L('coupons').filter(cv),c=cpn(),f=S.f,fo=f.for=='other',fe=fee(),tt=tot();
+return hd('تأكيد الطلب')+`<div class="card">${l.map(i=>`<div class="ln">${E(i.n)} × ${i.q} = ${i.q*i.p} ج</div>`).join('')}</div>`+
+(c?`<div class="card ln" data-say="تم الخصم. السعر قبل الخصم ${sub()} جنيه، بعد الخصم ${sub()-disc()} جنيه">✅ تم خصم ${c.pct}%<br>السعر قبل الخصم: ${sub()} ج<br>السعر بعد الخصم: <b>${sub()-disc()} ج</b></div>`:cs.length&&!S.om?`<div class="card"><input id="cc" placeholder="كود الكوبون"><button class="b" onclick="applyC()">🎟 كوبون</button></div>`:'')+
+`<div class="card ln" data-say="سعر التوصيل ${fe>0?fe+' جنيه':'مجاني'}، الاجمالي ${tt} جنيه">🛵 سعر التوصيل: <b>${pr(fe)}</b><br>الاجمالي: <b>${tt} ج</b></div>`+
+`<div class="card bk"><b>الطلب ده لمين؟</b><div class="row"><button class="b" style="${fo?'opacity:.55':''}" onclick="S.f.for='me';delete S.f.n;rr()">${fo?'':'✅ '}🙋 لنفسي</button><button class="b" style="${fo?'':'opacity:.55'}" onclick="S.f.for='other';S.f.n='';rr()">${fo?'✅ ':''}🎁 لحد تاني</button></div>
+<input id="fn" placeholder="${fo?'اسم المستلم':'الاسم'}" value="${E(f.n??(fo?'':D.cust.n))}" oninput="S.f.n=this.value">${fo?`<input id="fp" type="tel" placeholder="رقم تليفون المستلم" value="${E(f.rp||'')}" oninput="S.f.rp=this.value">`:''}
+<div class="card ln" style="font-size:13px">⚠️ ملحوظة هامة: ${fo?'اكتب عنوان المستلم بالتفصيل ورقم تليفونه.':'لو انت في البيت دوس ارسال الموقع ونجيلك على بيتك على طول. ولو هتتحرك او بتبعت الطلب لمكان تاني اكتب العنوان احسن ليك.'}</div>
+${fo||S.ao||f.a?`<textarea id="fa" rows="2" placeholder="اكتب عنوانك بالتفصيل" oninput="S.f.a=this.value">${E(f.a||'')}</textarea>`:''}
+${fo?'':`<div class="row"><button class="b" onclick="sendLoc()">📍 ارسال الموقع ${S.loc?'✓':''}</button><button class="b" onclick="openAddr()">🏠 العنوان</button></div>`}<button class="b" style="width:100%" onclick="conf()">ارسال الطلب</button><button class="b" style="width:100%;background:none;color:var(--fg);border:2px solid var(--ac)" onclick="pinCart()">📌 تثبيت الطلب</button></div>`;};
+P.ord=()=>hd('طلباتي')+phb()+`<div class="card ln">${D.orders.length?'الطلب محفوظ ✓ — عدد الطلبات: '+D.orders.length:'مفيش طلبات لسه'}</div>`+D.orders.filter(o=>o.st!='pinned').map(oc).join('');
+P.pin=()=>hd('الطلبات المثبتة')+phb()+`<div class="card ln">لو ثبّت طلب هيتحفظ هنا. وعشان تطلبه تاني دوس اطلب مرة اخرى، وبعدين تأكيد الطلب، وهيتبعت باسمك ورقمك. وهنطلب منك ترسل الموقع او تكتب العنوان.</div>`+(D.orders.filter(o=>o.pin).map(o=>`<div class="it ln"><div class="ic">📌</div><div class="mid"><small>${o.items.map(i=>E(i.n)+' × '+i.q).join('، ')}</small><span class="pr">${o.total} ج</span></div><div class="bc"><button class="b" onclick="again('${o.id}')">اطلب مرة اخرى</button><button class="b r" onclick="unpin('${o.id}')">ازالة</button></div></div>`).join('')||'<p class="ln">لا يوجد طلبات مثبتة</p>');
+function oc(o){const st=o.st=='done'?'طلبك بيتجهز، برجاء عدم اغلاق الموقع حتى يصلك طلبك.':'';
+return`<div class="it ln"><div class="ic">🧾</div><div class="mid"><b>${o.id}</b><small>👤 الطلب ده لـ: <b>${E(o.name)}</b></small><small>${new Date(o.ts).toLocaleString(LG=='en'?'en-GB':'ar-EG')}</small><small>${o.items.map(i=>E(i.n)+' × '+i.q).join('، ')}</small><small>${o.addr?'🏠 '+E(o.addr):(o.loc?'📍 الموقع':'')}</small><span class="pr">${o.total} ج</span>${st?`<small>${st}</small>`:''}</div><div class="bc"><button class="b" onclick="pinO('${o.id}')">📌 تثبيت</button><button class="b r" onclick="cancelO('${o.id}')">الغاء</button></div></div>`}
+// ---------- customer actions
+function th(n){S.th=n;try{localStorage.setItem('zr_th',n)}catch(e){}document.body.dataset.t=n;R()}
+function co(){S.om=S.p=='offers'?1:0;if(!lines().length)return toast('اختار اصناف الاول');go('co')}
+function applyC(){const c=L('coupons').filter(cv).find(x=>x.code.toLowerCase()==V('cc').trim().toLowerCase());if(!c)return toast('الكوبون غلط او منتهي');S.cpn=c.id;R()}
+const rr=()=>{const a=document.activeElement;if(a&&a.blur)a.blur();R()},fa=()=>setTimeout(()=>{const e=$('#fa');e&&e.focus()},60);
+function openAddr(){S.ao=1;rr();fa()}
+function sendLoc(){const m=S.me;if(m&&now()-m.t<18e4){S.loc={lat:m.lat,lng:m.lng};rr();return}locAsk(1)}
+async function locHas(){try{return(await navigator.permissions.query({name:'geolocation'})).state=='granted'}catch(e){return!!S.me}}
+async function locAsk(send){if(await locHas()){if(send)locOn(1);return}mdl(`<h2>📍 ${l2('تفعيل الموقع','Enable location')}</h2><p class="ln">${l2('فعّل الموقع عشان طلبك يوصلك على طول','Enable location so your order reaches you')}</p><button class="b" style="width:100%" onclick="locOn(${send?1:0})">${l2('تفعيل','Enable')}</button><button class="b r" style="width:100%" onclick="locNo(${send?1:0})">${l2('لا شكرا','No thanks')}</button>`)}
+function locNo(send){mdl();if(send)openAddr()}
+function locOn(send){mdl();geo(p=>{S.me=p;if(send){S.loc={lat:p.lat,lng:p.lng};rr()}else nearest();toast(l2('تم تفعيل الموقع ✓','Location enabled ✓'))},()=>{toast(l2('الموقع مقفول: شغّل الـ GPS واسمح بالموقع من اعدادات المتصفح','Turn on GPS and allow location in browser settings'));if(send)openAddr()})}
+function mkO(st){const f=S.f,n=(f.n??D.cust.n).trim(),p=(f.p??D.cust.p).trim(),a=(f.a||'').trim(),c=cpn();return{id:'',b:S.cb,ts:now(),name:n,phone:p,addr:a,loc:(S.f.for=='other'?null:S.loc),for:S.f.for=='other'?'other':'me',rp:S.f.for=='other'?(S.f.rp||''):'',ord:(ACC?ACC.n:n),items:lines(),sub:sub(),disc:disc(),cp:c?c.code:'',fee:fee(),total:tot(),of:S.om?1:0,st,c:c?c.id:null}}
+async function conf0(){if(!lines().length)return toast('السلة فاضية');const fo=S.f.for=='other',n=V('fn').trim(),a=V('fa').trim(),p=ACC?ACC.p:'',rp=fo?np(V('fp')):'';
+if(!p)return toast('سجل دخولك الاول');if(D.blk.includes(p))return toast('الرقم ده غير مسموح له بالطلب');if(D.orders.filter(x=>x.ts>now()-36e5&&x.st!='pinned').length>=3)return toast('طلبات كتير في الساعة، حاول بعد شوية');if(D.orders.filter(x=>x.st=='sent'&&!x.pin&&x.ts>now()-108e5).length>=2)return toast('عندك طلبين لسه بيتجهزوا، استنى لما يتم تجهيزهم');if(!n)return toast('اكتب الاسم');
+if(fo){if(rp.length<10)return toast('اكتب رقم تليفون المستلم');if(!a)return toast('اكتب عنوان المستلم')}else if(!a&&!S.loc){S.f.n=n;S.ao=1;rr();fa();return}
+S.f={...S.f,n,a,rp};D.cust={n:fo?ACC.n:n,p};setPh(p);const o=mkO('sent'),c=cpn();o.id='#'+uid();o.w=1;o.pre=now()+5000;setTimeout(()=>{if(o.pre){o.pre=0;snd(o)}},5000);if(c)c.used++;const d=new Date(o.ts),k=d.toISOString().slice(0,10),s=D.stats[o.b]||(D.stats[o.b]={});s[k]=(s[k]||0)+1;D.orders.unshift(o);S.cart={};S.cpn=null;S.loc=null;S.f={};S.ao=0;sv(0);go('ord')}
+async function conf(){if(conf.b)return;conf.b=1;try{await conf0()}finally{conf.b=0}}
+function pinCart(){if(!lines().length)return toast('السلة فاضية');const o=mkO('pinned');o.pin=1;o.id='#p'+uid();D.orders.unshift(o);sv();toast('تم تثبيت الطلب')}
+function pinO(id){const o=D.orders.find(x=>x.id==id);o.pin=1;sv();toast('تم تثبيت الطلب')}
+function unpin(id){const o=D.orders.find(x=>x.id==id);o.pin=0;if(o.st=='pinned')D.orders=D.orders.filter(x=>x!=o);sv()}
+function again(id){const o=D.orders.find(x=>x.id==id);S.cb=o.b;S.cart={};o.items.forEach(i=>{const x=pool().find(y=>y.name==i.n);if(x)S.cart[x.id]=i.q});S.f={n:o.name,a:o.addr,for:o.for||'me',rp:o.rp||''};S.loc=null;S.om=o.of?1:0;go('co')}
+const SN=new Set();
+async function snd(o){if(SN.has(o.id))return;SN.add(o.id);try{await sendO(o)}finally{SN.delete(o.id)}}
+function wt(){const e=$('#wt'),o=D.orders.find(x=>x.w);if(!o){e.style.display='none';e.dataset.k='';return}
+const clk='<div class="clk"></div><div class="ln">⏱ الوقت اللي عدى: <b id="wtm">00:00</b></div>',x=`<button class="b xb2" onclick="wd('${o.id}')">↩ رجوع</button>`,fr=o.for=='other'?`<div class="ln">🎁 الطلب لـ ${E(o.name)}</div>`:'';
+const pre=o.pre&&o.pre>now(),h=pre?x+'<div class="clk"></div>'+fr+`<div>سيتم ارسال طلبك بعد <b id="wpc">${Math.ceil((o.pre-now())/1000)}</b> ثانية</div><div class="ln">تك تك تك ⏳</div><button class="b r" onclick="cancelPre('${o.id}')">✋ الغاء الطلب</button>`:o.st=='done'?x+clk+fr+`<div>طلبك بيتجهز ${o.addr?'ويتبعت لك على العنوان:<br><b>'+E(o.addr)+'</b>':'وهيوصلك على الموقع اللي اخترته، نفس المكان اللي طلبت منه.<br>برجاء عدم اغلاق الموقع.'}</div><button class="b" onclick="wd('${o.id}')">حسنا</button>`:x+clk+fr+`<div>انتظر حتى يتم الرد عليك...</div><div class="dots"><span></span><span></span><span></span></div>`;
+e.style.display='flex';if(e.dataset.k!=h){e.innerHTML=h;e.dataset.k=h}}
+setInterval(()=>{const e=$('#wtm'),o=D.orders.find(x=>x.w);if(e&&o){const t=Math.max(0,Math.floor((now()-o.ts)/1000));e.textContent=String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0')}},1000);
+setInterval(()=>{const o=D.orders.find(x=>x.w);if(!o)return;const c=$('#wpc');if(o.pre&&o.pre>now()){if(c)c.textContent=Math.ceil((o.pre-now())/1000)}else if(c)wt()},500);
+function cancelPre(id){const o=D.orders.find(x=>x.id==id);if(!o||!o.pre||o.pre<=now())return toast('الطلب اتبعت ومش ينفع يتلغي');o.pre=0;o.w=0;D.orders=D.orders.filter(x=>x!=o);const c=D.coupons.find(x=>x.id==o.c);if(c)c.used=Math.max(0,c.used-1);const k=new Date(o.ts).toISOString().slice(0,10),st=D.stats[o.b];if(st&&st[k])st[k]--;S.cb=o.b;S.cart={};o.items.forEach(i=>{const x=pool().find(y=>y.name==i.n);if(x)S.cart[x.id]=i.q});sv(0);toast('تم الغاء الطلب');go('menu')}
+function wd(id){const o=D.orders.find(x=>x.id==id);if(o)o.w=0;sv()}
+async function resend(id){const o=D.orders.find(x=>x.id==id);toast('جاري الارسال...');await sendO(o);toast(o.st=='sent'?'تم ارسال الطلب':'تعذر الارسال، الطلب محفوظ وتقدر تعيد المحاولة')}
+function cancelO(id){if(confirm('الغاء الطلب؟')){D.orders=D.orders.filter(x=>x.id!=id);sv()}}
+// ---------- admin
+const adm=()=>S.adm,isM=()=>adm()&&adm().r=='main',sc=()=>adm().b;
+P.adm=()=>{if(!adm()||!S.un)return hd('تسجيل دخول المشرف')+`<div class="card"><input id="lu" type="email" placeholder="الايميل"><input id="lp" type="password" placeholder="كلمة السر"><button class="b" style="width:100%" onclick="login()">دخول</button><button class="b" style="width:100%;background:none;color:var(--fg);border:2px solid var(--ac)" onclick="forgot()">نسيت كلمة السر</button></div>`;
+const a=adm(),B=br(sc())||D.branches[0],bt=[['amenu','🍽','اضافة منيو'],['aoffer','🏷','اضافة عرض'],['acp','🎟','اضافة كوبون'],['abr','🏪','اعدادات الفروع'],['afee','🛵','سعر التوصيل'],['aadm','👥','اعدادات المشرفين'],['abot','🤖','تغيير البوت'],['aloc','📍','الموقع'],['aoffs','⚙️','اعدادات العرض'],['aname','✏️','تغيير اسم التطبيق'],['ahome','🖼','صور ونصوص الرئيسية'],['ablk','🚫','قائمة الحظر'],['astat','🔢','عدد الطلبات'],['aord','📋','الطلبات / الناس اللي طالبة'],['apass','🔑','تغيير كلمة السر'],['atbl','🪑','الترابيزات'],['abk','📅','حجوزات الترابيزات'],['acus','👤','الزباين'],['achat','💬','الشات'+(aUn()?' 🔴'+aUn():'')]].filter(x=>isM()||['aord','ablk','amenu','aoffer','afp','atbl','abk','acus','achat'].includes(x[0]));
+if(S.sub&&A[S.sub])return`<button class="b" onclick="S.sub='';R()">← رجوع</button>`+A[S.sub]();
+return`${isM()?'<button class="b" style="width:100%;background:#1b7f3b;color:#fff;font-size:20px;padding:22px 10px;margin:0 0 12px;border-radius:18px" onclick="fbForce()">☁️ رفع بيانات الجهاز للسحابة</button>':''}`+hd('لوحة المشرف')+`<div class="card ln">${isM()?'انت الان مشرف رئيسي':'انت الان مشرف عادي'} — ${E(B.name)} (${E(a.u)})</div><div class="card ln">☁️ ${E(FBM||'جاري الاتصال بالسحابة...')}</div><div class="big">${bt.map(x=>`<button class="b" onclick="S.sub='${x[0]}';S.edit=null;R()">${x[1]} ${x[2]}</button>`).join('')}</div>${isM()?`<button class="b ${D.tbOn?'r':''}" style="width:100%" onclick="D.tbOn=!D.tbOn;sv();toast(D.tbOn?'الترابيزات ظهرت للزباين':'الترابيزات اتخفت من الزباين')">${D.tbOn?'⛔ ايقاف الترابيزات':'🪑 تشغيل الترابيزات'}</button>`:''}<button class="b" style="width:100%" onclick="asCust()">👤 لوحة الزبون</button><button class="b r" style="width:100%" onclick="logout()">تسجيل خروج</button>`};
+function login(){const s=V('ls');if(!s)return toast('اختار الفرع بتاعك');const l=s=='main'?D.admins:(br(s)||{admins:[]}).admins,a=l.find(x=>x.u==V('lu').trim()&&x.p==V('lp'));if(!a)return toast('اسم المستخدم او كلمة السر غلط');S.un=1;S.adm={b:s,u:a.u,r:a.r};put('al_'+now()+uid(),{u:a.u,r:a.r,b:s,ts:now()});S.sub='';R();toast(a.r=='main'?'انت الان مشرف رئيسي':'انت الان مشرف عادي');fpAsk(s,a.u)}
+// ---------- البصمة
+const FPK='zr_fp',FPT='ادخل بالبصمة 👆';let fpBusy=0,fpP=null;
+const fpOk=()=>!!(window.PublicKeyCredential&&navigator.credentials&&window.crypto);
+const fpGet=()=>{try{return JSON.parse(localStorage.getItem(FPK)||'[]')}catch(e){return[]}};
+const fpSet=l=>{try{localStorage.setItem(FPK,JSON.stringify(l))}catch(e){}};
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const unb64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+function fpCol(c,t){const e=document.getElementById('fpb');if(!e)return;e.style.background=c;e.style.color=c?'#fff':'';e.textContent=t||FPT}
+function fpFail(m){fpCol('#c0392b','✖ البصمة غلط');if(m)toast(m);setTimeout(()=>{fpCol('');fpBusy=0},1800)}
+async function fpLogin(){
+if(fpBusy)return;
+if(!fpOk())return fpFail('البصمة بتشتغل بس على رابط https وبمتصفح بيدعمها');
+const l=fpGet();
+if(!l.length)return fpFail('ادخل مرة بالاسم وكلمة السر الاول وهتتسجل بصمتك');
+fpBusy=1;
+try{
+const r=await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:l.map(x=>({type:'public-key',id:unb64(x.id),transports:['internal']})),userVerification:'required',timeout:60000}});
+const id=b64(r.rawId),f=l.find(x=>x.id==id),ls=f&&(f.b=='main'?D.admins:(br(f.b)||{admins:[]}).admins),a=ls&&ls.find(x=>x.u==f.u);
+if(!a)return fpFail('البصمة دي مش مربوطة بمشرف حاليا، ادخل بالاسم وكلمة السر');
+fpCol('#1b7f3b','✔ تمام');
+setTimeout(()=>{fpBusy=0;S.un=1;S.adm={b:f.b,u:a.u,r:a.r};S.sub='';R();toast(a.r=='main'?'انت الان مشرف رئيسي':'انت الان مشرف عادي')},300);
+}catch(e){fpFail()}
+}
+async function fpAsk(s,u){
+if(!fpOk()||fpGet().some(x=>x.b==s&&x.u==u))return;
+try{if(!await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())return}catch(e){return}
+fpP={s,u};
+mdl('<h2>تسجيل البصمة</h2><p>تسجل بصمتك عشان تدخل بيها المرة الجاية من غير اسم وكلمة سر؟</p><button class="b" style="width:100%" onclick="fpReg()">سجل البصمة 👆</button><button class="b r" style="width:100%" onclick="mdl()">لا شكرا</button>')}
+async function fpReg(){
+if(!fpP)return;const {s,u}=fpP;
+try{
+const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:document.title||'app'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:u,displayName:u},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000,attestation:'none'}});
+const l=fpGet();l.push({id:b64(c.rawId),b:s,u});fpSet(l);fpP=null;mdl();toast('تم تسجيل البصمة');if(S.p=='adm')R();
+}catch(e){mdl();toast('البصمة ما اتسجلتش')}
+}
+function logout(){try{localStorage.removeItem('zr_adm');sessionStorage.setItem('zr_gate','1')}catch(e){}location.reload()}
+async function forgot(){const s=V('ls'),u=V('lu').trim();if(!s)return toast('اختار الفرع بتاعك');const l=s=='main'?D.admins:(br(s)||{admins:[]}).admins,a=l.find(x=>x.u==u);if(!a)return toast('اكتب اسم المستخدم الاول');const code=String(Math.floor(1e5+Math.random()*9e5));if(!await tg(s,`🔑 كود استعادة كلمة السر للمستخدم ${E(u)}: <code>${code}</code>`))return toast('لازم الفرع يكون مربوط بالبوت عشان يوصلك الكود');if(prompt('اتبعتلك كود على التليجرام، اكتبه:')!=code)return toast('الكود غلط');const n=prompt('اكتب كلمة السر الجديدة:');if(n){a.p=n;sv();toast('تم تغيير كلمة السر')}}
+let fuT=0;
+async function forgot(){const s=V('ls');if(!s)return toast('اختار الفرع بتاعك');const l=s=='main'?D.admins:(br(s)||{admins:[]}).admins;if(!l.length)return toast('مفيش مشرفين في الفرع ده');if(Date.now()-fuT<60000)return toast('استنى دقيقة وجرب تاني');fuT=Date.now();const code=String(Math.floor(1e5+Math.random()*9e5));if(!await tg(s,`🔑 كود تغيير اسم المستخدم وكلمة السر: <code>${code}</code>\nالمستخدمين: ${l.map(x=>E(x.u)).join('، ')}`)){fuT=0;return toast('لازم الفرع يكون مربوط بالبوت عشان يوصلك الكود')}if(prompt('اتبعتلك كود على التليجرام، اكتبه:')!=code)return toast('الكود غلط');let a=l[0];if(l.length>1){const o=(prompt('اكتب اسم المستخدم القديم اللي عايز تغيره (موجود في رسالة التليجرام):')||'').trim();a=l.find(x=>x.u==o);if(!a)return toast('الاسم القديم غلط')}const n=(prompt('اكتب اسم المستخدم الجديد:',a.u)||'').trim();if(!n)return toast('اتلغى');if(l.some(x=>x!==a&&x.u==n))return toast('الاسم ده مستخدم');const w=prompt('اكتب كلمة السر الجديدة:');if(!w)return toast('اتلغى');a.u=n;a.p=w;sv();toast('تم تغيير اسم المستخدم وكلمة السر')}
+const iu=(id,p,t='text')=>`<input id="${id}" type="${t}" placeholder="${p}">`,fi=`<input type="file" accept="image/*" onchange="up(this)">`;
+const A={};
+A.amenu=()=>{const b=sc(),row=(k,x)=>`<div class="it"><img src="${x.img}"><div class="mid"><b>${E(x.name)}</b>${pr(x.price)}</div>${isM()?`<button class="b r" onclick="del('${k}','${x.id}')">ازالة</button>`:''}</div>`;
+return hd('اضافة منيو')+`<div class="card"><b>صنف جديد</b>${iu('mn','اسم الصنف')}${iu('mp','السعر','number')}${fi}<button class="b" onclick="addI('menu','mn','mp')">اضافة صنف</button></div><div class="card"><b>اضافة (اضافات)</b>${iu('en','اسم الاضافة')}${iu('ep','السعر (0 = مجاني)','number')}${fi}<button class="b" onclick="addI('extras','en','ep')">اضافة اضافة</button></div>`+L('menu',b).map(x=>row('menu',x)).join('')+'<h3>الاضافات</h3>'+L('extras',b).map(x=>row('extras',x)).join('')};
+function addI(k,n,p){if(!V(n).trim())return toast('اكتب الاسم');D[k].push({id:uid(),b:sc(),name:V(n).trim(),price:J(V(p)),img:S.img||ph(k=='menu'?'🍽':'✨','#444')});S.img='';sv();toast('تمت الاضافة وظهرت للزباين')}
+function del(k,id){if(confirm('متأكد من المسح؟')){D[k]=D[k].filter(x=>x.id!=id);sv()}}
+A.aoffer=()=>{const o=D.offers.find(x=>x.id==S.edit)||{};return hd(S.edit?'تعديل عرض':'اضافة عرض')+`<div class="card"><input id="on" placeholder="اسم العرض" value="${E(o.name||'')}"><input id="od" placeholder="وصف العرض" value="${E(o.desc||'')}"><input id="op" type="number" placeholder="السعر" value="${o.price??''}">${fi}<p>مدة العرض:</p><div class="row"><input id="o1" type="number" placeholder="ايام" value="0"><input id="o2" type="number" placeholder="ساعات" value="0"><input id="o3" type="number" placeholder="دقايق" value="0"></div><button class="b" onclick="saveO()">حفظ العرض</button></div>`};
+function saveO(){const n=V('on').trim();if(!n)return toast('اكتب اسم العرض');const e=now()+((J(V('o1'))*24+J(V('o2')))*60+J(V('o3')))*60000;if(e<=now()&&!S.edit)return toast('حدد مدة للعرض');let o=D.offers.find(x=>x.id==S.edit);if(!o){o={id:uid(),b:sc(),img:ph('🏷','#445')};D.offers.push(o)}o.name=n;o.desc=V('od');o.price=J(V('op'));if(S.img)o.img=S.img;if(e>now())o.end=e;S.img='';S.edit=null;sv();toast('تم حفظ العرض وظهر للزباين')}
+A.aoffs=()=>hd('اعدادات العرض')+`<button class="b" onclick="S.sub='aoffer';S.edit=null;R()">+ اضافة عرض</button>`+L('offers',sc()).map(o=>`<div class="it"><img src="${o.img}"><div class="mid"><b>${E(o.name)}</b>${pr(o.price)}<br><span class="cd" data-end="${o.end}">${cdTxt(o.end)}</span></div><div class="bc"><button class="b" onclick="S.edit='${o.id}';S.sub='aoffer';R()">تعديل</button><button class="b r" onclick="del('offers','${o.id}')">مسح</button></div></div>`).join('');
+A.acp=()=>hd('اضافة كوبون')+`<div class="card">${iu('cc1','كود الكوبون')}<label>وقت الانتهاء</label><input id="cc2" type="datetime-local">${iu('cc3','نسبة الخصم %','number')}${iu('cc4','عدد الاشخاص','number')}<button class="b" onclick="addC()">اضافة كوبون</button></div>`+L('coupons',sc()).map(c=>`<div class="it ln"><div class="ic">🎟</div><div class="mid"><b>${E(c.code)}</b><small>${c.pct}% — استُخدم ${c.used}/${c.max} — ${c.exp>now()&&c.used<c.max?'شغال':'منتهي'}</small></div><button class="b r" onclick="del('coupons','${c.id}')">مسح</button></div>`).join('');
+function addC(){const c=V('cc1').trim(),e=new Date(V('cc2')).getTime(),p=J(V('cc3')),m=J(V('cc4'));if(!c||!e||!p||!m)return toast('كمل كل البيانات');D.coupons.push({id:uid(),b:sc(),code:c,exp:e,pct:p,max:m,used:0});sv();toast('تم اضافة الكوبون')}
+function dupU(u){return[...D.admins,...D.branches.flatMap(b=>b.admins)].some(x=>x.u==u)}
+function addAdm(list,u,p,r){if(!u||!p)return toast('اكتب الاسم وكلمة السر');if(dupU(u))return toast('هذا الاسم موجود، برجاء الدخول باسم مستخدم اخر وكلمة سر اخرى');list.push({u,p,r});sv();toast('تمت اضافة المشرف')}
+A.abr=()=>hd('اعدادات الفروع')+`<div class="card">${iu('bn','اسم الفرع')}${iu('bm','رقم الفرع')}${iu('bp','كلمة سر الفرع')}<button class="b" onclick="addB()">اضافة فرع</button></div>`+D.branches.filter(b=>b.id!='main').map(b=>`<div class="card"><b>${E(b.name)}</b> (رقم ${E(b.num)})<br><small>مشرفين: ${b.admins.map(a=>E(a.u)).join('، ')||'لا يوجد'}</small>${iu('bu'+b.id,'اسم مشرف رئيسي للفرع')}${iu('bw'+b.id,'كلمة سر','password')}<div class="row"><button class="b" onclick="addAdm(br('${b.id}').admins,V('bu${b.id}').trim(),V('bw${b.id}'),'main')">اضافة مشرف رئيسي للفرع</button><button class="b r" onclick="delB('${b.id}')">مسح الفرع</button></div></div>`).join('');
+A.afee=()=>{const bs=sc()=='main'?D.branches:[br(sc())];return hd('سعر التوصيل')+`<div class="card ln">سعر التوصيل بيتجمع على اجمالي الطلب وبيظهر للزبون.</div>`+bs.map(b=>`<div class="card"><b>${E(b.name)}</b><br><small>السعر الحالي: ${pr(J(b.fee))}</small><input id="fe${b.id}" type="number" min="0" placeholder="سعر التوصيل بالجنيه" value="${J(b.fee)||''}"><button class="b" style="width:100%" onclick="setFee('${b.id}')">حفظ سعر التوصيل</button></div>`).join('')};
+function setFee(id){const v=Math.max(0,J(V('fe'+id)));br(id).fee=v;const a=document.activeElement;if(a&&a.blur)a.blur();sv();toast('تم حفظ سعر التوصيل: '+pr(v))}
+function addB(){if(!V('bn').trim())return toast('اكتب اسم الفرع');D.branches.push({id:uid(),name:V('bn').trim(),num:V('bm'),pass:V('bp'),token:'',chat:'',lat:null,lng:null,fee:0,admins:[]});sv();toast('تمت اضافة الفرع')}
+function delB(id){if(!confirm('مسح الفرع وكل بياناته؟'))return;D.branches=D.branches.filter(b=>b.id!=id);['menu','extras','offers','coupons'].forEach(k=>D[k]=D[k].filter(x=>x.b!=id));if(S.cb==id)S.cb='main';sv()}
+A.aadm=()=>{const l=sc()=='main'?D.admins:br(sc()).admins;return hd('اعدادات المشرفين')+`<div class="card"><select id="at"><option value="main">مشرف رئيسي</option><option value="n">مشرف عادي</option></select>${iu('au','اسم المستخدم')}${iu('aw','كلمة السر','password')}<button class="b" onclick="addAdm(sc()=='main'?D.admins:br(sc()).admins,V('au').trim(),V('aw'),V('at'))">اضافة مشرف</button></div>`+l.map((a,i)=>`<div class="card">${E(a.u)} — ${a.r=='main'?'رئيسي':'عادي'}${a.u!=adm().u?`<button class="b r" onclick="if(confirm('مسح؟')){(sc()=='main'?D.admins:br(sc()).admins).splice(${i},1);sv()}">مسح</button>`:''}</div>`).join('')};
+A.abot=()=>{const bs=sc()=='main'?D.branches:[br(sc())];return hd('تغيير البوت')+`<div class="card"><p class="ln">اكتب توكن البوت و Chat ID. كل فرع ليه بوت لوحده وطلباته بتروح له بس.</p><select id="bb">${bs.map(b=>`<option value="${b.id}">${E(b.name)} ${b.token?'(مربوط)':''}</option>`).join('')}</select>${iu('bt','توكن البوت (Token)')}${iu('bc','Chat ID')}<button class="b" onclick="bot()">ربط</button></div>`};
+async function bot(){const id=V('bb'),B=br(id),t=V('bt').trim(),c=V('bc').trim();if(!t||!c)return toast('اكتب التوكن و Chat ID');try{const r=await(await fetch(`https://api.telegram.org/bot${t}/getMe`)).json();if(!r.ok)return toast('التوكن غلط')}catch(e){return toast('تأكد من النت')}const o={token:B.token,chat:B.chat};B.token=t;B.chat=c;const m=`تم ربط تطبيق ${B.name} بنجاح`;if(!await tg(id,'✅ '+m)){B.token=o.token;B.chat=o.chat;return toast('Chat ID غلط، ابدأ البوت الاول بزرار Start')}sv();toast(m)}
+A.aloc=()=>{const bs=sc()=='main'?D.branches:[br(sc())];return hd('الموقع')+bs.map(b=>`<div class="card"><b>${E(b.name)}</b><br>${b.lat!=null?`${b.lat.toFixed(5)}, ${b.lng.toFixed(5)}`:'لم يحدد'}<button class="b" onclick="geo(p=>{br('${b.id}').lat=p.lat;br('${b.id}').lng=p.lng;sv();toast('تم حفظ موقع الفرع')},gerr)">📍 استخدم موقعي الحالي</button><div class="row"><input id="la${b.id}" placeholder="Lat"><input id="ln${b.id}" placeholder="Lng"></div><button class="b" onclick="const a=parseFloat(V('la${b.id}')),n=parseFloat(V('ln${b.id}'));if(isNaN(a)||isNaN(n))return toast('ارقام غلط');br('${b.id}').lat=a;br('${b.id}').lng=n;sv()">حفظ الاحداثيات</button></div>`).join('')};
+A.ahome=()=>hd('الشاشة الرئيسية')+`<div class="card"><b>اضافة صورة</b>${fi}<button class="b" onclick="if(!S.img)return toast('اختار صورة');D.home.imgs.push({id:uid(),u:S.img});S.img='';sv()">اضافة صورة</button>${D.home.imgs.map(i=>`<img class="hi" src="${i.u}"><button class="b r" onclick="D.home.imgs=D.home.imgs.filter(x=>x.id!='${i.id}');sv()">مسح الصورة</button>`).join('')}</div><div class="card"><b>النصوص</b><textarea id="ht" rows="2" placeholder="نص جديد"></textarea><button class="b" onclick="if(!V('ht').trim())return;D.home.texts.push({id:uid(),t:V('ht').trim()});sv()">اضافة نص</button>${D.home.texts.map(t=>`<div class="card">${E(t.t)}<div class="row"><button class="b" onclick="const n=prompt('تعديل النص',D.home.texts.find(x=>x.id=='${t.id}').t);if(n){D.home.texts.find(x=>x.id=='${t.id}').t=n;sv()}">تعديل</button><button class="b r" onclick="D.home.texts=D.home.texts.filter(x=>x.id!='${t.id}');sv()">مسح</button></div></div>`).join('')}</div>`;
+A.aname=()=>hd('تغيير اسم التطبيق')+`<div class="card"><b>اسم التطبيق</b><input id="an" value="${E(D.appName)}" placeholder="اسم التطبيق"><input id="ane" value="${E(D.appNameEn)}" placeholder="App name (English)"><button class="b" onclick="setName()">حفظ الاسم</button></div><div class="card"><b>ايقونة التطبيق (دائرة بيضاء)</b>${fi}<div class="row"><button class="b" onclick="setIcon()">تغيير الايقونة</button><button class="b r" onclick="D.icon='';sv();applyIcon();toast('رجعت الايقونة للاسم')">حذف الصورة (الاسم بس)</button></div></div><div class="card"><b>رمز التحقق برسالة (SMS) عند تسجيل الزبون</b><button class="b" onclick="D.otp=!D.otp;sv()">${D.otp?'مفعّل ✅ (دوس للايقاف)':'متوقف (دوس للتفعيل)'}</button><small>الرمز بيظهر للزبون جوه التطبيق: 6 ارقام عشوائية، صالح دقيقتين، 3 محاولات.</small></div><p class="ln"><small>الاسم والايقونة بيتغيروا في كل التطبيق: العنوان، الرئيسية، الفاتورة، وتثبيت التطبيق.</small></p>`;
+function setName(){alog('✏️ غيرت اسم التطبيق');const n=V('an').trim();if(!n)return toast('اكتب اسم التطبيق');D.appName=n;D.appNameEn=V('ane').trim()||n;sv();applyIcon();R();toast('تم تغيير اسم التطبيق')}
+function setIcon(){if(!S.img)return toast('اختار صورة الاول');D.icon=S.img;S.img='';sv();applyIcon();toast('تم تغيير الايقونة')}
+A.astat=()=>{const s=D.stats[sc()]||{},k=Object.keys(s).sort(),d=new Date().toISOString().slice(0,10),sm=f=>k.filter(f).reduce((a,x)=>a+s[x],0),yrs=[...new Set(k.map(x=>x.slice(0,4)))],mo=[...new Set(k.filter(x=>x.slice(0,4)==d.slice(0,4)).map(x=>x.slice(0,7)))],dy=k.filter(x=>x.slice(0,7)==d.slice(0,7));
+return hd('عدد الطلبات')+`<div class="card ln">اليوم ${d}: <b>${s[d]||0}</b></div><div class="card">${yrs.map(y=>`<div class="ln">سنة ${y}: <b>${sm(x=>x.slice(0,4)==y)}</b></div>`).join('')||'0'}</div><div class="card">${mo.map(m=>`<div class="ln">شهر ${m}: <b>${sm(x=>x.slice(0,7)==m)}</b></div>`).join('')}</div><div class="card">${dy.map(x=>`<div class="ln">يوم ${x}: <b>${s[x]}</b></div>`).join('')}</div>`};
+A.aord=()=>hd('الطلبات')+(D.orders.filter(o=>o.b==sc()&&o.st!='pinned').map(o=>`<div class="it ln"><div class="ic">📋</div><div class="mid"><b>${o.id} — ${E(o.name)}</b><small>${E(o.phone)}</small>${o.rp?'<small>🎁 المستلم: '+E(o.rp)+'</small>':''}<small>${o.items.map(i=>E(i.n)+'×'+i.q).join('، ')}</small><span class="pr">${o.total} ج ${o.st=='done'?'✅':''}</span></div></div>`).join('')||'<p>لا توجد طلبات على هذا الجهاز</p>')+'<p><small>كل الطلبات بتوصل على بوت التليجرام.</small></p>';
+A.afp=()=>{const n=fpGet().filter(x=>x.b==sc()&&x.u==adm().u).length;return hd('اضافة بصمة')+`<div class="card"><p>${fpOk()?'البصمات المسجلة لحسابك على الجهاز ده: '+n:'البصمة بتشتغل بس على رابط https وبمتصفح بيدعمها'}</p><button class="b" style="width:100%" onclick="fpP={s:sc(),u:adm().u};fpReg()">${n?'اضافة بصمة اخرى 👆':'اضافة بصمة 👆'}</button></div>`};
+A.apass=()=>hd('تغيير كلمة السر')+`<div class="card">${iu('pu','اسم مستخدم جديد')}${iu('po','كلمة السر الحالية','password')}${iu('pn','كلمة السر الجديدة','password')}<button class="b" onclick="chPass()">حفظ</button></div>`;
+function chPass(){const l=sc()=='main'?D.admins:br(sc()).admins,a=l.find(x=>x.u==adm().u);if(!a||a.p!=V('po'))return toast('كلمة السر الحالية غلط');const u=V('pu').trim()||a.u;if(u!=a.u&&dupU(u))return toast('هذا الاسم موجود، برجاء الدخول باسم مستخدم اخر وكلمة سر اخرى');if(!V('pn'))return toast('اكتب كلمة السر الجديدة');a.u=u;a.p=V('pn');S.adm.u=u;sv();toast('تم تغيير بيانات الدخول')}
+// ---------- router
+const NAV=[['home','🏠','الرئيسية'],['loc','📍','الموقع'],['menu','🍽','المنيو'],['offers','🏷','العروض'],['me','👤','أنا']];
+function go(p){if(p!='co')S.om=0;S.p=p;S.ao=0;if(p!='adm')S.sub='';if(p=='loc')geo(m=>{const f=!S.me;S.me=m;if(f)nearest();if(S.p=='loc'&&!sp)R()});R();scrollTo(0,0)}
+function R(){if(sp)stopV();wt();document.body.dataset.t=S.th;const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('#pg').contains(a)&&a.id)return;
+$('#pg').innerHTML=P[S.p]();$('#nv').innerHTML=(D.tbOn&&(S.cv||!adm())?[...NAV.slice(0,4),['book','🪑','ترابيزة'],NAV[4]]:NAV).map(n=>`<button class="nb ${({co:'menu',pin:'menu',ord:'home',fav:'home',adm:'me'}[S.p]||S.p)==n[0]?'on':''}" onclick="go('${n[0]}')"><i>${n[1]}</i>${n[2]}</button>`).join('')}
+setInterval(()=>{let ex=0;document.querySelectorAll('[data-end]').forEach(e=>{const t=+e.dataset.end;if(t<=now())ex=1;else e.textContent=T((e.dataset.p?'العرض ينتهي بعد ':'')+cdTxt(t))});if(ex){D.offers=D.offers.filter(o=>o.end>now());D.coupons.forEach(()=>0);sv()}},1000);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();window.dp=e;if(S.p=='home')R()});function instG(){if(window.dp){dp.prompt();dp=null;return}const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);mdl('<h2>'+l2('تثبيت التطبيق','Install the app')+'</h2><p class="ln">'+(ios?l2('دوس على زر المشاركة ⬆️ وبعدين "اضافة الى الشاشة الرئيسية".','Tap Share ⬆️ then "Add to Home Screen".'):l2('التثبيت المباشر بيشتغل بس لما التطبيق يتفتح من رابط https في Chrome، مش من ملف على الموبايل.','One-tap install works only when the app is opened from an https link in Chrome, not from a local file.'))+'</p><button class="b" style="width:100%" onclick="mdl()">'+l2('تمام','OK')+'</button>')}
+if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('#gi').style.display='none';
+addEventListener('appinstalled',()=>{$('#gi').style.display='none';window.dp=null});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+function inst(){dp.prompt();dp=null;R()}
+
+// ---------- ترجمة
+const TRS=`كشري الزعيم أنس|Koshary Al-Zaeem Anas
+الزعيم أنس|Al-Zaeem Anas
+دخول كزبون|Customer login
+دخول كمشرف|Admin login
+تسجيل حساب زبون|Customer sign-up
+رقم التليفون|Phone number
+الرقم ده مش هيتغير بعد كده. صح؟|This number can't be changed later. Correct?
+رقمك|Your number
+اكتب اسمك|Enter your name
+رقم التليفون غلط|Invalid phone number
+تسجيل|Register
+احجز ترابيزة|Book a table
+حجز ترابيزة|Table booking
+حجوزاتي|My bookings
+اختار الترابيزة واليوم والساعة وعدد الأفراد|Choose table, day, time and guests
+اختار الترابيزة|Choose a table
+عدد الأفراد اكتر من مقاعد الترابيزة|Guests exceed the table seats
+اكتب اسمك ورقم تليفونك|Enter your name and phone
+الترابيزة دي محجوزة في الوقت ده|This table is already booked at this time
+تم ارسال طلب الحجز، هنأكد عليك في الشات|Booking sent, we'll confirm in the chat
+تأكيد الحجز|Confirm booking
+متاحة|Available
+محجوزة|Booked
+مقاعد|seats
+ترابيزة|Table
+عدد الأفراد|Guests
+الاسم|Name
+اليوم|Day
+الساعة|Time
+✅ تم تأكيد الحجز|✅ Booking confirmed
+❌ اتلغى|❌ Cancelled
+⏳ في انتظار التأكيد|⏳ Waiting for confirmation
+الشات|Chat
+مفيش رسائل لسه|No messages yet
+اكتب رسالتك|Type your message
+ارسال|Send
+🏪 المطعم|🏪 Restaurant
+👤 انت|👤 You
+⬇ حفظ الصورة|⬇ Save image
+اللغة|Language
+الرئيسية|Home
+الموقع|Location
+المنيو|Menu
+العروض|Offers
+المشرف|Admin
+هذا التطبيق بتصميم زياد ربيع و |This app was designed by Ziad Rabie and 
+سمة العرض|Theme
+⚫ أسود وذهبي|⚫ Black & gold
+🟢 أبيض وأخضر|🟢 White & green
+🟠 أبيض وبرتقالي|🟠 White & orange
+📦 طلباتي|📦 My orders
+♥ المفضلة|♥ Favorites
+⬇ تثبيت التطبيق|⬇ Install app
+ازاي تطلب؟|How to order?
+١- اضغط على زر المنيو، واختار الاصناف بزرار زائد. المجموع بيظهر فوق على الشمال.|1- Tap Menu and pick items with the plus button. The total shows at the top.
+٢- اضغط على المجموع، اكتب اسمك ورقم تليفونك.|2- Tap the total and enter your name and address.
+ازاي ترسل موقعك؟|How to send your location?
+اضغط ارسال الموقع وهيتبعت لوحده، او اضغط العنوان واكتبه بايدك. لازم تختار واحد على الاقل.|Tap Send location, or tap Address and type it. Choose at least one.
+ازاي تثبت الطلب؟|How to pin an order?
+بعد التأكيد اضغط تثبيت الطلب. هتلاقيه في الطلبات المثبتة جوه المنيو، تدوس عليه وتأكد تطلبه تاني بسرعة.|After confirming tap Pin order. Find it in Pinned orders in the menu to reorder fast.
+📌 الطلبات المثبتة|📌 Pinned orders
+الطلبات المثبتة|Pinned orders
+لا يوجد اصناف|No items
+✨ الاضافات|✨ Extras
+الأكثر تقييما|Top rated
+جديد|New
+العرض ينتهي بعد |Offer ends in 
+ يوم و |d 
+ ساعات و |h 
+ دقايق و |m 
+ ثانية|s
+لا توجد عروض حاليا|No offers now
+اذهب للمنيو للتأكيد|Go to the menu to confirm
+لسه مضفتش حاجة للمفضلة، دوس على القلب جنب اي صنف.|Nothing in favorites yet, tap the heart next to any item.
+موقعك الحالي|Your current location
+جاري تحديد موقعك...|Locating you...
+فتح|Open
+اختار الفرع|Choose branch
+اتجاهات|Directions
+المسافة:|Distance:
+الفرع الرئيسي|Main branch
+تأكيد الطلب|Confirm order
+✅ تم خصم|✅ Discount applied:
+السعر قبل الخصم:|Price before discount:
+السعر بعد الخصم:|Price after discount:
+🛵 سعر التوصيل:|🛵 Delivery fee:
+الاجمالي:|Total:
+مجاني|Free
+اكتب اسمك وبعدين دوس ارسال الموقع او العنوان.|Enter your name, then tap Send location or Address.
+📍 ارسال الموقع|📍 Send location
+🏠 العنوان|🏠 Address
+اكتب عنوانك بالتفصيل|Write your full address
+📌 تثبيت الطلب|📌 Pin order
+طلباتي|My orders
+الطلب محفوظ ✓ — عدد الطلبات:|Order saved ✓ — orders:
+مفيش طلبات لسه|No orders yet
+طلبك بيتجهز، برجاء عدم اغلاق الموقع حتى يصلك طلبك.|Your order is being prepared, please don't close the app.
+انتظر حتى يتم الرد عليك...|Please wait for a reply...
+حسنا|OK
+📌 تثبيت|📌 Pin
+الغاء الحجز|Cancel booking
+الغاء|Cancel
+اطلب مرة اخرى|Order again
+ازالة|Remove
+لا يوجد طلبات مثبتة|No pinned orders
+اختار اصناف الاول|Pick items first
+السلة فاضية|Cart is empty
+تم تثبيت الطلب|Order pinned
+المفضلة|Favorites
+لوحة المشرف|Admin panel
+تسجيل دخول المشرف|Admin login
+اختار الفرع بتاعك|Choose your branch
+الادارة الرئيسية|Main management
+اسم المستخدم|Username
+كلمة السر|Password
+نسيت كلمة السر واسم المستخدم|Forgot username/password
+ادخل بالبصمة 👆|Login with fingerprint 👆
+انت الان مشرف رئيسي|You are now a main admin
+انت الان مشرف عادي|You are now a normal admin
+تسجيل خروج|Log out
+← رجوع|← Back
+اضافة منيو|Add menu
+اضافة عرض|Add offer
+اضافة كوبون|Add coupon
+اعدادات الفروع|Branch settings
+سعر التوصيل|Delivery fee
+اعدادات المشرفين|Admins
+تغيير البوت|Change bot
+اعدادات العرض|Offer settings
+صورة ونص للرئيسية|Home image & text
+عدد الطلبات|Orders count
+الطلبات / الناس اللي طالبة|Orders / Customers
+الطلبات|Orders
+تغيير كلمة السر|Change password
+اضافة بصمة|Add fingerprint
+الترابيزات|Tables
+حجوزات الترابيزات|Table bookings
+الزباين|Customers
+عدد الزباين المسجلين:|Registered customers:
+مشرفين رئيسيين:|Main admins:
+مشرفين عاديين:|Normal admins:
+🧾 ابعت صورة الفاتورة|🧾 Send invoice image
+فاتورة|Invoice
++ صنف|+ Item
+الكمية|Qty
+السعر|Price
+الخصم (ج)|Discount
+التوصيل (ج)|Delivery
+اضافة ترابيزة|Add table
+اسم/رقم الترابيزة|Table name/number
+عدد المقاعد|Seats
+✅ تم|✅ Done
+لا توجد حجوزات|No bookings
+لا توجد طلبات|No orders
+اكتب رسالة للزبون|Write a message to the customer
+شات:|Chat:
+💬 شات|💬 Chat
+💬 الشات|💬 Chat
+❌ ملغي|❌ Cancelled
+⏳ جديد|⏳ New
+تمت اضافة الترابيزة|Table added
+تم ارسال الفاتورة للزبون|Invoice sent to the customer
+اكتب صنف واحد على الاقل|Enter at least one item
+اضافة صنف|Add item
+اضافة اضافة|Add extra
+اسم الصنف|Item name
+السعر|Price
+مسح|Delete
+حفظ|Save
+الطلب ده لمين؟|Who is this order for?
+🙋 لنفسي|🙋 For me
+🎁 لحد تاني|🎁 For someone else
+اسم المستلم|Recipient name
+رقم تليفون المستلم|Recipient phone
+⚠️ ملحوظة هامة:|⚠️ Important note:
+لو انت في البيت دوس ارسال الموقع ونجيلك على بيتك على طول. ولو هتتحرك او بتبعت الطلب لمكان تاني اكتب العنوان احسن ليك.|If you're at home tap Send location and we'll come straight to your home. If you're on the move or sending the order elsewhere, writing the address is better.
+اكتب عنوان المستلم بالتفصيل ورقم تليفونه.|Write the recipient's full address and phone number.
+ارسال الطلب|Send order
+⏱ الوقت اللي عدى:|⏱ Time elapsed:
+🎁 الطلب لـ|🎁 Order for
+🎁 المستلم:|🎁 Recipient:
+طلبك بيتجهز|Your order is being prepared
+ويتبعت لك على العنوان:|and will be sent to the address:
+وهيوصلك على الموقع اللي اخترته، نفس المكان اللي طلبت منه.|and will reach you at the location you chose, the same place you ordered from.
+برجاء عدم اغلاق الموقع.|Please don't close the app.
+اكتب رقم تليفون المستلم|Enter the recipient's phone
+اكتب عنوان المستلم|Enter the recipient's address
+اكتب الاسم|Enter the name
+سجل دخولك الاول|Please log in first
+📍 الموقع|📍 Location
+فهمت|Got it
+🛡 لوحة المشرف|🛡 Admin panel
+❓ شرح التطبيق|❓ App guide
+الكوبونات اللي استخدمتها:|Coupons you used:
+اخر حاجات عملتها|Your recent actions
+✅ أكدت حجز ترابيزة|✅ Confirmed a table booking
+❌ لغيت حجز ترابيزة|❌ Cancelled a table booking
+🪑 ضفت ترابيزة|🪑 Added a table
+🧾 بعت فاتورة لزبون|🧾 Sent an invoice
+✏️ غيرت اسم التطبيق|✏️ Changed the app name
+أنا|Me
+رمز التحقق|Verification code
+📷 صورة|📷 Photo
+🎥 فيديو|🎥 Video
+الطلب ده لـ:|This order is for:
+تغيير اسم التطبيق|Change app name
+صور ونصوص الرئيسية|Home images & texts
+وصلتك رسالة جديدة من المطعم|New message from the restaurant
+رسالة جديدة من زبون|New message from a customer`;
+const TRD=TRS.split('\n').map(l=>l.split('|')).filter(a=>a.length==2).sort((a,b)=>b[0].length-a[0].length);
+let LG=(()=>{try{return localStorage.getItem('zr_lang')||'ar'}catch(e){return'ar'}})();
+const T=s=>{if(LG!='en')return s;s=String(s);for(const[a,e]of TRD)if(s.includes(a))s=s.split(a).join(e);return s};
+function tr(r){document.documentElement.lang=LG;document.documentElement.dir=LG=='en'?'ltr':'rtl';const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.parentNode&&n.parentNode.tagName;if(t=='SCRIPT'||t=='STYLE'||t=='TEXTAREA')continue;if(n._o===undefined)n._o=n.nodeValue;const v=LG=='en'?T(n._o):n._o;if(n.nodeValue!=v)n.nodeValue=v}
+r.querySelectorAll('[placeholder]').forEach(e=>{if(e._p===undefined)e._p=e.getAttribute('placeholder');e.placeholder=LG=='en'?T(e._p):e._p})}
+const _cf=window.confirm.bind(window),_pr=window.prompt.bind(window);window.confirm=m=>_cf(T(m));window.prompt=(m,d)=>_pr(T(m),d);
+function lgm(){mdl('<h2>اللغة</h2><button class="b" style="width:100%" onclick="setLg(\'ar\')">العربية</button><button class="b" style="width:100%" onclick="setLg(\'en\')">English</button>')}
+const AN=()=>LG=='en'?(D.appNameEn||D.appName):D.appName;
+function setLg(l){LG=l;try{localStorage.setItem('zr_lang',l)}catch(e){}mdl();applyIcon();R()}
+// ---------- helpers: firestore
+const np=v=>String(v||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
+const put=(k,o)=>DB?DB.collection('appData').doc(k).set({j:JSON.stringify(o),u:now()}).catch(e=>fbErr('w',e,k)):0;
+const pe=p=>p.slice(0,-1)+String.fromCharCode(p.charCodeAt(p.length-1)+1);
+function wq(pre,cb){const F=firebase.firestore.FieldPath.documentId();return DB.collection('appData').where(F,'>=',pre).where(F,'<',pe(pre)).onSnapshot(q=>cb(q.docs.map(d=>{try{return JSON.parse(d.data().j)}catch(e){return null}}).filter(Boolean)),e=>fbErr('r',e,pre))}
+const putOd=o=>put('od_'+o.id.replace(/\W/g,''),o);
+const sn=(k,v)=>{try{if(v!==undefined)localStorage.setItem('zs_'+k,v);return +localStorage.getItem('zs_'+k)||0}catch(e){return 0}};
+const mx=a=>Math.max(0,...a.map(m=>m.ts));
+const cUn=()=>(S.msgs||[]).filter(m=>m.from=='a'&&m.ts>sn('c')).length,aUn=()=>(D.nm||[]).filter(n=>n.from=='c'&&n.ts>sn('a_'+n.p)).length;
+const sendMsg=(p,m)=>{const id=now()+uid(),ts=now();if(m.from=='c')tg(S.cb,'💬 <b>رسالة من زبون</b>\n📞 <code>'+E(p)+'</code>\n'+E(m.txt||'📎 مرفق'));put('n_'+p,{p,ts,from:m.from,t:(m.txt||(m.vid?'🎥':m.img?'📷':'💬')).slice(0,60)});return put('m_'+p+'_'+id,{id,p,ts,...m})};
+function chW(p){if(S.cu){S.cu();S.cu=0}S.msgs=[];S.mi=0;if(DB)S.cu=wq('m_'+p+'_',a=>{const pv=cUn();S.msgs=a.sort((x,y)=>x.ts-y.ts);if(S.mi&&cUn()>pv){if(document.hidden)ntf('📩 وصلتك رسالة جديدة من المطعم');else if(S.p!='chat')toast('📩 وصلتك رسالة جديدة من المطعم')}S.mi=1;R()})}
+let aw=0;function admW(){if(aw||!DB)return;aw=1;wq('c_',a=>{D.cus=a;R()});wq('od_',a=>{D.od=a.sort((x,y)=>y.ts-x.ts);R()});wq('al_',a=>{D.al=a.sort((x,y)=>y.ts-x.ts);R()});let f=0;wq('n_',a=>{const p=aUn();D.nm=a;if(f&&aUn()>p){if(document.hidden)ntf('📩 رسالة جديدة من زبون');else toast('📩 رسالة جديدة من زبون')}f=1;R()})}
+const shrink=d=>new Promise(r=>{const i=new Image;i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.8))};i.src=d});
+// ---------- بوابة الدخول والحساب
+try{const a=JSON.parse(localStorage.getItem('zr_adm')||'null');if(a){S.adm=a;S.un=1}}catch(e){}
+let ACC=(()=>{try{return JSON.parse(localStorage.getItem('zr_acct')||'null')}catch(e){return null}})();
+let AC=null;
+function tak(){try{if(!AC||AC.state!='running')return;const t=AC.currentTime;
+const hit=(f1,f2,d,v)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.01)};
+hit(1568,1568,.15,.45);hit(2349,2349,.09,.18);hit(1568,1568,.95,.22);hit(1574,1574,.95,.1)}catch(e){}}
+function tapGo(done){try{AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume().catch(()=>{})}catch(e){return intro(done)}
+setTimeout(()=>{if(AC.state=='running')return intro(done);const b=document.createElement('button');b.id='tp';b.className='b';b.textContent=l2('👆 اضغط للدخول','👆 Tap to enter');b.style.cssText='font-size:22px;padding:16px 34px';$('#sp .dots').style.display='none';$('#sp').appendChild(b);
+b.onclick=()=>{b.remove();let went=0;const start=()=>{if(!went){went=1;intro(done)}};AC.resume().then(start,start);setTimeout(start,400)}},150)}
+function intro(done){const c=$('#sp').classList,at=(f,t)=>setTimeout(f,t),st=n=>{c.remove('p0','p1','p2','p3','p4','p5');c.add('p'+n)};
+$('#wl').textContent=l2('أهلا ومرحبا بكم في','Welcome to');$('#wn').textContent=AN();c.add('up');st(0);
+const grab=t=>{at(()=>st(1),t);at(tak,t+250);at(()=>st(2),t+350)};
+grab(1100);
+if(done){at(done,4900);return}
+at(()=>st(3),4900);at(()=>{c.add('two');st(4)},5650);grab(6200)}
+const closeG=()=>{$('#sp').style.display='none'};
+function enterA(){S.cv=0;closeG();go(adm()?'me':'adm')}
+function enterC(){S.cv=adm()?1:0;if(ACC){D.cust={n:ACC.n,p:ACC.p};setPh(ACC.p);closeG();go('home');if(!adm())locAsk()}else mdl('<h2>تسجيل حساب زبون</h2><input id="rn" placeholder="الاسم"><input id="rph" type="tel" placeholder="رقم التليفون"><button class="b" style="width:100%" onclick="regC()">تسجيل</button>')}
+async function regC(){const n=V('rn').trim(),p=np(V('rph'));if(!n)return toast('اكتب اسمك');if(p.length<10)return toast('رقم التليفون غلط');if(D.blk.includes(p))return toast('الرقم ده غير مسموح له بالتسجيل');if(!confirm('رقمك: '+p+'\nالرقم ده مش هيتغير بعد كده. صح؟'))return;if(!D.otp)return finRg(n,p);
+return otpShow(n,p)}
+let CR=null,RV=null;
+async function otpSend(p){if(typeof firebase.auth!=='function')await new Promise((r,j)=>{const e=document.createElement('script');e.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js';e.onload=r;e.onerror=()=>j({code:'sdk'});document.head.appendChild(e)});
+if(!RV)RV=new firebase.auth.RecaptchaVerifier('rcp',{size:'invisible'});CR=await firebase.auth().signInWithPhoneNumber('+20'+p.replace(/^(\+?20|0)/,''),RV)}
+function gen6(){for(;;){const a=new Uint32Array(6);crypto.getRandomValues(a);const c=[...a].map(x=>x%10).join('');if(new Set(c).size>3&&!'0123456789'.includes(c)&&!'9876543210'.includes(c))return c}}
+function otpShow(n,p){const c=gen6();S.pr={n,p,c,e:now()+12e4,t:0};mdl('<h2>رمز التحقق</h2><div class="card bk ln">📩 <b>'+E(AN())+'</b><br>رمز التحقق بتاعك: <b style="font-size:26px;letter-spacing:4px">'+c+'</b><br><small>صالح لدقيقتين ولمرة واحدة</small></div><input id="rc" type="tel" maxlength="6" placeholder="اكتب الرمز"><button class="b" style="width:100%" onclick="otpOk()">تأكيد</button><button class="b" style="width:100%" onclick="otpShow(S.pr.n,S.pr.p)">رمز جديد</button>');ntf('رمز التحقق: '+c)}
+function otpOk(){const r=S.pr;if(!r)return;if(now()>r.e||r.t>=3)return toast('الرمز انتهى، اطلب رمز جديد');if(V('rc').trim()!==r.c){r.t++;return toast('الرمز غلط')}S.pr=null;finRg(r.n,r.p)}
+async function finRg(n,p){let nm=n;
+if(DB){try{const r=DB.collection('appData').doc('c_'+p),x=await r.get();if(x.exists)nm=JSON.parse(x.data().j).n||n;else await r.set({j:JSON.stringify({p,n,ts:now()}),u:now()})}catch(e){fbErr('w',e,'تسجيل الزبون')}}
+ACC={n:nm,p};try{localStorage.setItem('zr_acct',JSON.stringify(ACC))}catch(e){}mdl();D.cust={n:nm,p};setPh(p);closeG();S.gr='c';sn('gc',1);go('guide');locAsk()}
+// ---------- حجز الترابيزات
+const tm=h=>{const[a,b]=h.split(':');return a*60+ +b};
+const bkTaken=(t,d,h)=>D.bk.some(k=>k.tb==t&&k.d==d&&k.st!='x'&&Math.abs(tm(k.h)-tm(h))<120);
+const bst=k=>k.st=='ok'?'✅ تم تأكيد الحجز':k.st=='x'?'❌ اتلغى':'⏳ في انتظار التأكيد';
+const bkc=k=>`<div class="card bk ln"><b>🪑 ${E(k.tn)}</b><br>📅 ${E(k.d)} 🕒 ${E(k.h)} 👥 ${k.g}<br>${bst(k)}</div>`;
+const l2=(a,e)=>LG=='en'?e:a;
+const alog=t=>{if(!S.adm)return;try{const a=JSON.parse(localStorage.getItem('zr_alog')||'[]');a.unshift({t,ts:now()});localStorage.setItem('zr_alog',JSON.stringify(a.slice(0,30)))}catch(e){}};
+const gc=(h,t)=>`<div class="card bk ln"><b>${h}</b><br>${t}</div>`;
+P.guide=()=>{const a=S.gr=='a';return hd(l2(a?'ازاي تشتغل كمشرف':'ازاي تستخدم التطبيق',a?'How to work as an admin':'How to use the app'))+(a?
+gc(l2('🛡 انت مشرف','🛡 You are an admin'),l2('المشرف الرئيسي بيتحكم في كل حاجة: المشرفين والفروع واسم التطبيق وايقونته. المشرف العادي بيشتغل على الطلبات والحجوزات والمنيو والشات بس.','The main admin controls everything: admins, branches, app name and icon. A normal admin works on orders, bookings, menu and chat only.'))+
+gc(l2('🧰 تقدر تعمل ايه','🧰 What you can do'),l2('الطلبات / الناس اللي طالبة وتبعت الفاتورة كصورة • اضافة منيو وعروض وكوبونات • الترابيزات وحجوزاتها • الشات مع الزباين وقايمتهم • صور ونصوص الرئيسية.','Orders / customers and sending the invoice as an image • menu, offers and coupons • tables and bookings • chat with customers and their list • home images and texts.'))+
+gc(l2('📋 الصفحة بتعمل ايه','📋 What the panel does'),l2('كل زرار في لوحة المشرف بيفتح قسم. الطلبات بتوصل لك هنا وعلى بوت التليجرام، وتدوس تم على الحجز عشان يتأكد.','Each button in the panel opens a section. Orders reach you here and on the Telegram bot; tap Done on a booking to confirm it.'))+
+gc(l2('✅ لازم تدوس تأكيد','✅ Always confirm'),l2('على كل طلب دوس "تم" في التليفون او التليجرام، وعلى كل حجز دوس "تم"، عشان الزبون تجيله رسالة التأكيد في الشات.','Tap "Done" on every order and booking so the customer gets the confirmation in chat.'))+
+gc(l2('☁️ بعد اي تعديل','☁️ After any change'),l2('بعد ما تغير اي حاجة في التطبيق دوس على "رفع بيانات الجهاز للسحابة" (المشرف الرئيسي) عشان تظهر للزباين، وتأكد انك شايف 🟢 متصل بالسحابة.','After changing anything, tap "Upload device data to cloud" (main admin) so customers see it, and make sure you see 🟢 connected.'))+
+gc(l2('⚠️ لو في مشكلة','⚠️ If something fails'),l2('لو الطلب ما وصلش التليجرام راجع التوكن وChat ID في تغيير البوت. ولو ظهر خطأ Firebase راجع Rules.','If an order does not reach Telegram, check the token and Chat ID in Change bot. If a Firebase error shows, check the Rules.')):
+gc(l2('🛒 ازاي تطلب','🛒 How to order'),l2('افتح المنيو، اختار الاصناف بزرار +، دوس على الاجمالي، اكتب اسمك والعنوان او ابعت موقعك وأكد الطلب. الطلب بيوصل المطعم فوراً.','Open the menu, pick items with +, tap the total, enter your name and address or send your location, then confirm. The order reaches the restaurant instantly.'))+
+gc(l2('👤 حسابك','👤 Your account'),l2('سجلت برقم تليفونك مرة واحدة وبيتحفظ ومش بيتغير. في "أنا" هتلاقي طلباتك السابقة وأسعارها وتواريخها والكوبونات اللي استخدمتها وحجوزاتك. لو سجلت خروج هتسجل تاني.','You signed up once with your phone and it stays saved and cannot change. In "Me" you will find your past orders, prices, dates, the coupons you used and your bookings. If you log out you will sign up again.'))+
+gc(l2('🪑 حجز ترابيزة','🪑 Table booking'),l2('من الرئيسية دوس احجز ترابيزة، اختار اليوم والساعة وعدد الأفراد والترابيزة، وهيوصلك تأكيد في الشات.','From Home tap Book a table, choose day, time, guests and table; a confirmation arrives in the chat.'))+
+gc(l2('💬 الشات','💬 Chat'),l2('بتكلم المطعم وتستلم الرسائل والفواتير (تقدر تحفظها كصورة).','Talk to the restaurant and receive messages and invoices (you can save them as images).'))+
+gc(l2('🎨 الشكل والتثبيت','🎨 Look & install'),l2('اختار اللون من الرئيسية، واللغة من 🌐 فوق، وثبّت التطبيق من زرار تثبيت التطبيق عشان أيقونته تبقى على موبايلك.','Pick the theme on Home, the language from 🌐 at the top, and install the app with the Install button so its icon sits on your phone.')))+
+`<button class="b" style="width:100%" onclick="go(S.gr=='a'?(S.un?'adm':'me'):'home')">${l2('فهمت','Got it')}</button>`};
+P.me=()=>{if(!ACC&&S.cv)return hd('أنا')+`<div class="card ln">انت لسه معملتش حساب زبون</div><button class="b" style="width:100%" onclick="regF()">تسجيل حساب زبون</button>`;if(!ACC&&!adm())return P.adm();const gb=r=>`<button class="b" onclick="S.gr='${r}';go('guide')">❓ شرح التطبيق</button>`;
+if(adm()&&!S.cv){const a=adm(),lg=(()=>{try{return JSON.parse(localStorage.getItem('zr_alog')||'[]')}catch(e){return[]}})();return hd('أنا')+`<div class="card bk ln"><b>🛡 ${a.r=='main'?l2('انت مشرف رئيسي','You are a main admin'):l2('انت مشرف عادي','You are a normal admin')}</b><br>👤 ${E(a.u)}<br>🏪 ${E((br(a.b)||{}).name||'')}</div><div class="big"><button class="b" onclick="admOpen()">🛡 لوحة المشرف</button><button class="b" onclick="asCust()">👤 لوحة الزبون</button>${gb('a')}<button class="b r" onclick="logout()">تسجيل خروج</button></div>`+hd('اخر حاجات عملتها')+(lg.map(x=>`<div class="card ln">${E(x.t)}<br><small>${new Date(x.ts).toLocaleString(LG=='en'?'en-GB':'ar-EG')}</small></div>`).join('')||'<p class="ln">-</p>')}
+const bk=D.bk.filter(k=>k.p==ACC.p),os=D.orders.filter(o=>o.st!='pinned'),cp=[...new Set(os.map(o=>o.cp).filter(Boolean))];
+return hd('أنا')+`<div class="card bk ln"><b>👤 ${E(ACC.n)}</b><br>📞 ${E(ACC.p)}<br>📦 ${os.length} — 🪑 ${bk.length}</div><div class="big"><button class="b" onclick="go('chat')">💬 الشات${cUn()?' 🔴'+cUn():''}</button>${D.tbOn?`<button class="b" onclick="go('book')">🪑 احجز ترابيزة</button>`:''}<button class="b" onclick="go('fav')">♥ المفضلة</button>${gb('c')}</div>`+hd('طلباتي')+(os.map(o=>`<div class="card bk ln"><b>${E(o.id)}</b> — ${new Date(o.ts).toLocaleString(LG=='en'?'en-GB':'ar-EG')}<br>👤 الطلب ده لـ: ${E(o.name)}<br>${o.items.map(i=>E(i.n)+' × '+i.q).join('، ')}<br>💰 ${o.total} ج${o.disc?' ('+l2('خصم','discount')+' '+o.disc+')':''}${o.cp?'<br>🎟 '+E(o.cp):''}</div>`).join('')||'<p class="ln">مفيش طلبات لسه</p>')+(cp.length?`<div class="card ln">🎟 الكوبونات اللي استخدمتها: <b>${cp.map(E).join('، ')}</b></div>`:'')+hd('حجوزاتي')+(bk.map(bkc).join('')||'<p class="ln">-</p>')+`<button class="b r" style="width:100%" onclick="outC()">تسجيل الخروج</button>`};
+function outC(){if(!confirm('تسجيل الخروج؟ هتحتاج تسجل تاني برقمك.'))return;try{localStorage.removeItem('zr_acct')}catch(e){}location.reload()}
+P.book=()=>{if(!D.tbOn)return hd('حجز ترابيزة')+'<div class="card ln">حجز الترابيزات متوقف حاليا</div>';const b=S.bk=S.bk||{},tb=L('tables');return hd('حجز ترابيزة')+`<div class="card bk"><input id="bn" placeholder="الاسم" value="${E(b.n??(ACC?ACC.n:''))}" oninput="S.bk.n=this.value">${ACC?`<div class="ln">📞 ${E(ACC.p)}</div>`:'<input id="bp" type="tel" placeholder="رقم التليفون">'}<label>اليوم</label><input id="bd" type="date" min="${new Date().toISOString().slice(0,10)}" value="${b.d||''}" onchange="S.bk.d=this.value;rr()"><label>الساعة</label><input id="bh" type="time" value="${b.h||''}" onchange="S.bk.h=this.value;rr()"><input id="bg" type="number" min="1" placeholder="عدد الأفراد" value="${b.g||''}" oninput="S.bk.g=J(this.value)"><b>اختار الترابيزة</b><div class="big">${tb.map(t=>{const x=b.d&&b.h&&bkTaken(t.id,b.d,b.h);return`<button class="b ${x?'r':''}" ${x?'disabled style="opacity:.7"':''} onclick="S.bk.t='${t.id}';rr()">${b.t==t.id?'✅ ':''}🪑 ${E(t.name)} (${t.seats} مقاعد)<br>${x?'محجوزة':'متاحة'}</button>`}).join('')}</div><button class="b" style="width:100%" onclick="bkSubmit()">تأكيد الحجز</button></div>`+hd('حجوزاتي')+D.bk.filter(k=>k.p==S.ph).map(bkc).join('')};
+function bkSubmit(){if(!D.tbOn)return toast('حجز الترابيزات متوقف حاليا');const b=S.bk||{},n=V('bn').trim(),p=ACC?ACC.p:np(V('bp')),g=J(V('bg'));if(!b.t||!b.d||!b.h||!g)return toast('اختار الترابيزة واليوم والساعة وعدد الأفراد');if(!n||!p)return toast('اكتب اسمك ورقم تليفونك');const t=D.tables.find(x=>x.id==b.t);if(!t)return;if(bkTaken(t.id,b.d,b.h))return toast('الترابيزة دي محجوزة في الوقت ده');if(g>t.seats)return toast('عدد الأفراد اكتر من مقاعد الترابيزة');
+const k={id:uid(),b:S.cb,tb:t.id,tn:t.name,d:b.d,h:b.h,g,n,p,st:'new',ts:now()};D.bk.unshift(k);put('bk_'+k.id,k);sendBk(k);S.bk={};toast('تم ارسال طلب الحجز، هنأكد عليك في الشات');R()}
+async function sendBk(k){const B=br(k.b)||D.branches[0];await tg(k.b,`📅 <b>حجز جديد - حجز ترابيزة</b>\n🏪 ${E(B.name)}\n━━━━━━━━━━\n🪑 حجز ترابيزة: <b>${E(k.tn)}</b>\n👤 الاسم: <b>${E(k.n)}</b>\n📞 الهاتف: <code>${E(k.p)}</code>\n📅 اليوم: <b>${E(k.d)}</b>\n🕒 الساعة: <b>${E(k.h)}</b>\n👥 عدد الأفراد: <b>${k.g}</b>`,{inline_keyboard:[[{text:'✅ تم',callback_data:'k:'+k.id}]]})}
+function bkOk(id){alog('✅ أكدت حجز ترابيزة');const k=D.bk.find(x=>x.id==id);if(!k||k.st=='ok')return;k.st='ok';put('bk_'+id,k);sendMsg(k.p,{from:'a',txt:`✅ تم تأكيد حجز ${k.tn} يوم ${k.d} الساعة ${k.h} لعدد ${k.g} أفراد. في انتظارك!`});R()}
+function bkX(id){alog('❌ لغيت حجز ترابيزة');const k=D.bk.find(x=>x.id==id);if(!k)return;k.st='x';put('bk_'+id,k);sendMsg(k.p,{from:'a',txt:`❌ تم الغاء حجز ${k.tn} يوم ${k.d} الساعة ${k.h}`});R()}
+// ---------- الشات
+const msg=(m,v)=>`<div class="card bk" style="margin:10px 0"><small>${m.from=='a'?(v?'🏪 انت':'🏪 المطعم'):(v?'👤 '+E(m.p):'👤 انت')} — ${new Date(m.ts).toLocaleString(LG=='en'?'en-GB':'ar-EG')}</small>${m.txt?`<div>${E(m.txt)}</div>`:''}${m.vid?`<video controls playsinline style="width:100%" data-v="${m.vid}" data-n="${m.vn}"></video>`:''}${m.img?`<img class="hi" src="${m.img}"><a class="b" download="invoice-${m.id}.jpg" href="${m.img}">⬇ حفظ الصورة</a>`:''}</div>`;
+P.chat=()=>{sn('c',mx(S.msgs||[]));return hd('الشات')+`<div class="card" style="max-height:55vh;overflow:auto">${(S.msgs||[]).map(m=>msg(m,0)).join('')||'<p class="ln">مفيش رسائل لسه</p>'}</div><div class="card"><input id="ct" placeholder="اكتب رسالتك"><button class="b" style="width:100%" onclick="cSend()">ارسال</button>${attB('c')}</div>`};
+function cSend(){const t=V('ct').trim();if(!t||!S.ph)return;sendMsg(S.ph,{from:'c',txt:t});rr()}
+// ---------- لوحات المشرف الجديدة
+A.atbl=()=>hd('الترابيزات')+`<div class="card">${iu('tn','اسم/رقم الترابيزة')}${iu('ts','عدد المقاعد','number')}<button class="b" onclick="addT()">اضافة ترابيزة</button></div>`+L('tables',sc()).map(t=>`<div class="it"><div class="ic">🪑</div><div class="mid"><b>${E(t.name)}</b><small>${t.seats} مقاعد</small></div><button class="b r" onclick="del('tables','${t.id}')">ازالة</button></div>`).join('');
+function addT(){alog('🪑 ضفت ترابيزة');const n=V('tn').trim();if(!n)return toast('اكتب اسم الترابيزة');D.tables.push({id:uid(),b:sc(),name:n,seats:J(V('ts'))||4});sv();toast('تمت اضافة الترابيزة')}
+A.abk=()=>hd('حجوزات الترابيزات')+(D.bk.filter(k=>k.b==sc()).map(k=>`<div class="card bk ln"><b>🪑 ${E(k.tn)}</b><br>👤 ${E(k.n)} 📞 ${E(k.p)}<br>📅 ${E(k.d)} 🕒 ${E(k.h)} 👥 ${k.g}<br>${bst(k)}<div class="row">${k.st=='new'?`<button class="b" onclick="bkOk('${k.id}')">✅ تم</button>`:''}${k.st!='x'?`<button class="b r" onclick="bkX('${k.id}')">الغاء الحجز</button>`:''}</div></div>`).join('')||'<p class="ln">لا توجد حجوزات</p>');
+function opC(p){S.ac=p;sn('a_'+p,Math.max(now(),((D.nm||[]).find(n=>n.p==p)||{ts:0}).ts));S.sub='achat';S.am=[];if(S.au){S.au();S.au=0}if(DB)S.au=wq('m_'+p+'_',a=>{S.am=a.sort((x,y)=>x.ts-y.ts);if(S.ac==p)sn('a_'+p,Math.max(mx(a),sn('a_'+p)));R()});R()}
+A.acus=()=>{const al=[...D.admins,...D.branches.flatMap(b=>b.admins)],mn=al.filter(a=>a.r=='main').length;return hd('الزباين')+`<div class="card ln">عدد الزباين المسجلين: <b>${D.cus.length}</b><br>مشرفين رئيسيين: <b>${mn}</b> — مشرفين عاديين: <b>${al.length-mn}</b></div>`+[...D.cus].sort((a,b)=>b.ts-a.ts).map(c=>{const od=D.od.filter(o=>o.phone==c.p),bk=D.bk.filter(k=>k.p==c.p),nn=D.nm.find(n=>n.p==c.p),un=nn&&nn.from=='c'&&nn.ts>sn('a_'+c.p);return`<div class="card bk ln"><b>👤 ${E(c.n)}${un?' 🔴':''}</b><br>📞 ${E(c.p)}<br>🗓 ${new Date(c.ts).toLocaleDateString(LG=='en'?'en-GB':'ar-EG')}<br>📦 ${od.length} — ${od.reduce((a,o)=>a+(+o.total||0),0)} ج — 🪑 ${bk.length}${nn?`<br><small>${E(nn.t)}</small>`:''}<button class="b" style="width:100%" onclick="opC('${E(c.p)}')">💬 شات</button></div>`}).join('')};
+A.achat=()=>{if(!S.ac)return A.acus();const c=D.cus.find(x=>x.p==S.ac)||{n:''};return hd('شات: '+E(c.n)+' '+E(S.ac))+`<button class="b" onclick="S.ac='';R()">← الزباين</button><div class="card" style="max-height:50vh;overflow:auto">${(S.am||[]).map(m=>msg(m,1)).join('')||'<p class="ln">مفيش رسائل لسه</p>'}</div><div class="card"><input id="at2" placeholder="اكتب رسالة للزبون"><button class="b" style="width:100%" onclick="aSend()">ارسال</button>${attB('a')}</div>`};
+function aSend(){const t=V('at2').trim();if(!t)return;sendMsg(S.ac,{from:'a',txt:t});rr()}
+A.aord=()=>hd('الطلبات / الناس اللي طالبة')+(D.od.filter(o=>o.b==sc()&&o.st!='pinned').map(o=>`<div class="it ln"><div class="ic">📋</div><div class="mid"><b>${E(o.id)} — ${E(o.name)}</b><small>${E(o.phone)}</small><small>${o.items.map(i=>E(i.n)+'×'+i.q).join('، ')}</small><span class="pr">${o.total} ج ${o.st=='done'?'✅':''}</span></div><div class="bc"><button class="b" onclick="invF('${o.id}')">🧾 ابعت صورة الفاتورة</button><button class="b" onclick="opC('${E(o.phone)}')">💬 شات</button><button class="b r" onclick="blkAdd('${E(o.phone)}')">🚫 حظر</button></div></div>`).join('')||'<p class="ln">لا توجد طلبات</p>');
+A.ablk=()=>hd('قائمة الحظر')+`<div class="card">${iu('bk1','رقم التليفون','tel')}<button class="b" onclick="blkAdd(V('bk1'))">حظر</button></div>`+(D.blk.map(p=>`<div class="card ln">${E(p)}<button class="b r" onclick="blkDel('${E(p)}')">فك الحظر</button></div>`).join('')||'<p class="ln">القائمة فاضية</p>');
+function blkAdd(v){const p=np(v);if(p.length<10)return toast('رقم غلط');if(!D.blk.includes(p))D.blk.push(p);sv();toast('تم حظر الرقم')}
+function blkDel(p){D.blk=D.blk.filter(x=>x!=p);sv()}
+function allAdmView(){const all=[...D.admins.map(a=>({...a,bn:'الادارة الرئيسية'})),...D.branches.flatMap(b=>b.admins.map(a=>({...a,bn:b.name})))],mn=all.filter(a=>a.r=='main').length,lg=(D.al||[]).slice(0,30),dt=t=>new Date(t).toLocaleString('ar-EG'),last=u=>{const x=lg.find(l=>l.u==u);return x?dt(x.ts):'لسه ما دخلش'},nm=new Set(all.map(a=>a.u));
+return hd('كل المشرفين')+`<div class="card ln">رئيسيين: <b>${mn}</b> — عاديين: <b>${all.length-mn}</b></div>`+all.map(a=>`<div class="card ln">${E(a.u)} — ${a.r=='main'?'رئيسي':'عادي'} — ${E(a.bn)}<br><small>آخر دخول: ${last(a.u)}</small></div>`).join('')+hd('آخر عمليات الدخول')+(lg.map(l=>`<div class="card ln">${nm.has(l.u)?'':'⚠️ '}${E(l.u)} — ${l.r=='main'?'رئيسي':'عادي'}<br><small>${dt(l.ts)}</small></div>`).join('')||'<p class="ln">-</p>')}
+{const _a=A.aadm;A.aadm=()=>_a()+(isM()?allAdmView():'')}
+function asCust(){S.cv=1;if(ACC){D.cust={n:ACC.n,p:ACC.p};setPh(ACC.p)}closeG();go('home')}
+function regF(){mdl('<h2>تسجيل حساب زبون</h2><input id="rn" placeholder="الاسم"><input id="rph" type="tel" placeholder="رقم التليفون"><button class="b" style="width:100%" onclick="regC()">تسجيل</button>')}
+function backAdm(){S.cv=0;S.sub='';admOpen()}
+function admOpen(){go('adm')}
+// ---------- الفاتورة
+function invF(id){const o=D.od.find(x=>x.id==id);if(!o)return;S.iv={id:o.id,phone:o.phone,name:o.name,b:o.b,rows:o.items.map(i=>({n:i.n,q:i.q,p:i.p})),disc:o.disc||0,fee:o.fee||0};S.sub='ainv';R()}
+const ivTot=()=>S.iv.rows.reduce((a,r)=>a+r.q*r.p,0)-S.iv.disc+S.iv.fee,ivT=()=>{const e=$('#ivt');if(e)e.textContent=ivTot()+' ج'};
+A.ainv=()=>{const v=S.iv;return hd('فاتورة '+E(v.name))+v.rows.map((r,i)=>`<div class="card"><input id="in${i}" value="${E(r.n)}" oninput="S.iv.rows[${i}].n=this.value"><div class="row"><input id="iq${i}" type="number" placeholder="الكمية" value="${r.q}" oninput="S.iv.rows[${i}].q=J(this.value);ivT()"><input id="ip${i}" type="number" placeholder="السعر" value="${r.p}" oninput="S.iv.rows[${i}].p=J(this.value);ivT()"><button class="b r" onclick="S.iv.rows.splice(${i},1);R()">✖</button></div></div>`).join('')+`<button class="b" onclick="S.iv.rows.push({n:'',q:1,p:0});R()">+ صنف</button><div class="card"><input id="idc" type="number" placeholder="الخصم (ج)" value="${v.disc||''}" oninput="S.iv.disc=J(this.value);ivT()"><input id="ifee" type="number" placeholder="التوصيل (ج)" value="${v.fee||''}" oninput="S.iv.fee=J(this.value);ivT()"><div class="ln">الاجمالي: <b id="ivt">${ivTot()} ج</b></div></div><button class="b" style="width:100%" onclick="ivSend()">🧾 ابعت صورة الفاتورة</button>`};
+async function ivSend(){alog('🧾 بعت فاتورة لزبون');const v=S.iv,B=br(v.b)||D.branches[0],rows=v.rows.filter(r=>r.n&&r.q>0);if(!rows.length)return toast('اكتب صنف واحد على الاقل');
+const E1=LG=='en',l=(a,e)=>E1?e:a,W=700,H=330+rows.length*56+(v.disc?56:0)+(v.fee?56:0)+90,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),g=(getComputedStyle(document.body).getPropertyValue('--gl')||'#d4a017').trim();
+x.fillStyle='#fff';x.fillRect(0,0,W,H);x.strokeStyle=g;x.lineWidth=6;x.strokeRect(12,12,W-24,H-24);x.lineWidth=2;x.strokeRect(28,28,W-56,H-56);x.direction=E1?'ltr':'rtl';
+x.fillStyle='#111';x.textAlign='center';x.font='bold 46px Tahoma';x.fillText(AN(),W/2,104);x.font='26px Tahoma';x.fillText(B.name,W/2,146);x.fillText(new Date().toLocaleString(E1?'en-GB':'ar-EG'),W/2,182);x.fillText(l('فاتورة','Invoice')+' '+v.id+' - '+v.name,W/2,218);
+let y=274;const ln=(a,b,bold)=>{x.font=(bold?'bold ':'')+'28px Tahoma';x.textAlign=E1?'left':'right';x.fillText(a,E1?56:W-56,y);x.textAlign=E1?'right':'left';x.fillText(b,E1?W-56:56,y);y+=56},cur=l('ج','EGP');
+x.beginPath();x.moveTo(56,y-40);x.lineTo(W-56,y-40);x.stroke();
+rows.forEach(r=>ln(r.n+' ×'+r.q,r.q*r.p+' '+cur));const sb=rows.reduce((a,r)=>a+r.q*r.p,0);
+if(v.disc)ln(l('الخصم','Discount'),'-'+v.disc+' '+cur);if(v.fee)ln(l('التوصيل','Delivery'),v.fee+' '+cur);
+x.beginPath();x.moveTo(56,y-40);x.lineTo(W-56,y-40);x.stroke();ln(l('الاجمالي','Total'),(sb-v.disc+v.fee)+' '+cur,1);
+await sendMsg(v.phone,{from:'a',img:c.toDataURL('image/jpeg',.85),txt:'🧾 '+l('فاتورتك','Your invoice')});toast('تم ارسال الفاتورة للزبون');S.sub='aord';R()}
+async function tgInv(b,U,fid,id){try{const f=await(await fetch(U+'getFile?file_id='+fid)).json(),bl=await(await fetch(U.replace('/bot','/file/bot')+f.result.file_path)).blob(),d=await new Promise(r=>{const x=new FileReader;x.onload=()=>r(x.result);x.readAsDataURL(bl)}),o=D.orders.find(x=>x.id=='#'+id);if(!o)return tg(b,'الطلب ده مش على الجهاز ده');await sendMsg(o.phone,{from:'a',img:await shrink(d),txt:'🧾 فاتورتك'});tg(b,'✅ الفاتورة وصلت للزبون')}catch(e){tg(b,'تعذر ارسال الفاتورة')}}
+const attB=w=>`<div class="row"><label class="b">📷 صورة<input type="file" accept="image/*" hidden onchange="sendAtt(this,'${w}')"></label><label class="b">🎥 فيديو<input type="file" accept="video/*" hidden onchange="sendAtt(this,'${w}')"></label></div>`;
+const rd=f=>new Promise(r=>{const x=new FileReader;x.onload=()=>r(x.result);x.readAsDataURL(f)});
+async function sendAtt(i,w){const f=i.files[0];i.value='';if(!f)return;const to=w=='a'?S.ac:S.ph;if(!to)return;
+if(f.type.startsWith('image')){sendMsg(to,{from:w,img:await shrink(await rd(f))});return}
+if(f.size>5e6)return toast('الفيديو كبير، الحد الاقصى 5MB');toast('جاري رفع الفيديو...');const d=await rd(f),id=now()+uid(),C=700000,n=Math.ceil(d.length/C);for(let k=0;k<n;k++)await put('vc_'+id+'_'+k,d.slice(k*C,(k+1)*C));sendMsg(to,{from:w,vid:id,vn:n});toast('تم الارسال')}
+const VC={};
+function ldVids(){document.querySelectorAll('video[data-v]').forEach(v=>{if(v.getAttribute('src'))return;const id=v.dataset.v;if(VC[id]){v.src=VC[id];return}if(VC['_'+id]||!DB)return;VC['_'+id]=1;(async()=>{try{let d='';for(let i=0;i<v.dataset.n;i++){const x=await DB.collection('appData').doc('vc_'+id+'_'+i).get();d+=x.data().j.slice(1,-1)}VC[id]=URL.createObjectURL(await(await fetch(d)).blob());R()}catch(e){delete VC['_'+id]}})()})}
+function ntf(t){try{if(window.Notification&&Notification.permission=='granted'){const n=new Notification(AN()||'',{body:t,icon:$('#ic').href});n.onclick=()=>{window.focus();n.close()}}}catch(e){}}
+document.addEventListener('click',()=>{if((ACC||S.adm)&&!S.nq&&window.Notification&&Notification.permission=='default'){S.nq=1;try{Notification.requestPermission()}catch(e){}}});
+const _R=R;R=function(){const wn=$('#wn');if(wn)wn.textContent=AN();if(S.p=='adm')S.cv=0;if(S.adm&&S.p=='adm'&&!sn('ga')){sn('ga',1);S.gr='a';S.p='guide'}_R();if(adm())admW();tr(document.body);ldVids();try{if(S.adm)localStorage.setItem('zr_adm',JSON.stringify(S.adm));const c=S.adm?aUn():cUn();if(c)navigator.setAppBadge&&navigator.setAppBadge(c);else navigator.clearAppBadge&&navigator.clearAppBadge()}catch(e){}const bb=$('#bkA');if(bb)bb.style.display=(S.cv&&adm()&&S.p!='adm')?'block':'none'};
+// ---------- firebase (appData)
+const firebaseConfig = {
+  apiKey: "AIzaSyDMKgjmjMDoJKOjRZnCp5QixC6LYimTGx0",
+  authDomain: "restaurant-beni-sewef.firebaseapp.com",
+  projectId: "restaurant-beni-sewef",
+  storageBucket: "restaurant-beni-sewef.firebasestorage.app",
+  messagingSenderId: "211344998079",
+  appId: "1:211344998079:web:cfdad80c915862ab96100a",
+  measurementId: "G-NR6DJBSSB9"
+};
+// كل جزء من البيانات المشتركة = وثيقة جوه مجموعة appData  (appData/menu, appData/offers ...)
+const FBK=['tbOn','appNameEn','otp','blk','appName','tables','branches','menu','extras','offers','coupons','home','icon','stats','rate'];
+function fbBar(m,c){const e=$('#fbar');if(!e)return;e.className=c;e.textContent=m;e.style.display='block'}
+function fbErr(w,e,k){
+ const c=String(e&&e.code||'').replace('firestore/',''),
+ M={'permission-denied':'الصلاحيات (Rules)','unavailable':'تأكد من النت','not-found':'Firestore مش متعمل','failed-precondition':'اعدادات Firestore','invalid-argument':'البيانات كبيرة','resource-exhausted':'الحصة خلصت','unauthenticated':'apiKey غلط','deadline-exceeded':'الاتصال بطيء','sdk':'المكتبة ما اتحملتش'};
+ FBOK=0;FBM='❌ Firebase: '+(M[c]||c||'خطأ');
+ console.error('Firebase',w,k,e);fbBar(FBM,'er');clearTimeout(fbErr.t);fbErr.t=setTimeout(()=>{$('#fbar').style.display='none'},3500);
+ if(S.p=='adm'&&!S.sub)R()}
+function fbOk(){if(FBOK)return;FBOK=1;FBM='🟢 متصل بالسحابة (Firebase)';fbBar(FBM,'ok');setTimeout(()=>{if(FBOK)$('#fbar').style.display='none'},2500);if(S.p=='adm'&&!S.sub)R()}
+// الكتابة: المشرف بيكتب كل حاجة، الزبون بيكتب بس الكوبونات والاحصائيات، ومحدش غير المشرف بينشئ وثيقة جديدة
+function fbPush(force){
+ if(!DB)return Promise.resolve(0);
+ const ks=force||adm()?FBK:['coupons','stats','rate'],ph=S.ph;
+ const ps=ks.map(k=>{
+  if(D[k]===undefined)return 1;
+  const j=JSON.stringify(D[k],noA);
+  if(!force&&(FS[k]===undefined||j===FS[k]||(FS[k]===null&&!adm())))return 1;
+  const o=FS[k];FS[k]=j;
+  return DB.collection('appData').doc(k).set({j,u:now()}).then(()=>1,e=>{FS[k]=o;fbErr('w',e,k);return 0})});
+ if(ph&&FU!==undefined){const j=JSON.stringify({orders:D.orders,favs:D.favs,cust:D.cust,my:D.my});
+  if(j!==FU){const o=FU;FU=j;ps.push(DB.collection('appData').doc('u_'+ph).set({j,u:now()}).then(()=>1,e=>{FU=o;fbErr('w',e,'بيانات الزبون');return 0}))}}
+ return Promise.all(ps).then(r=>r.every(x=>x))}
+// بيانات الزبون الشخصية (طلبات/مفضلة/تقييماته) بتتحفظ في appData/u_<رقم التليفون>
+function setPh(v){const p=String(v||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');if(p.length<6)return p?toast('رقم التليفون غلط'):0;if(S.ph==p)return;
+ if(S.ph){D.orders=[];D.favs=[];D.my={}}S.ph=p;FU=undefined;if(FUU){FUU();FUU=null}
+ chW(p);if(DB)FUU=DB.collection('appData').doc('u_'+p).onSnapshot(fbUser,e=>fbErr('r',e,'بيانات الزبون'));rr()}
+function fbUser(s){
+ if(s.metadata.hasPendingWrites)return;
+ const j=s.exists?s.data().j:null;if(j===FU)return;
+ let r={};try{r=j?JSON.parse(j):{}}catch(e){return fbErr('r',e,'بيانات الزبون')}
+ r.orders=r.orders||[];r.favs=r.favs||[];r.my=r.my||{};
+ if(FU===undefined){const ids=new Set(r.orders.map(o=>o.id));
+  D.orders=[...D.orders.filter(o=>!ids.has(o.id)),...r.orders].sort((a,b)=>b.ts-a.ts);
+  D.favs=[...new Set([...r.favs,...D.favs])];D.my=Object.assign({},r.my,D.my);
+  if(!(D.cust.n||D.cust.p)&&r.cust)D.cust=r.cust;FU=j;fbPush()}
+ else{D.orders=r.orders;D.favs=r.favs;D.my=r.my;if(r.cust)D.cust=r.cust;FU=j}
+ R()}
+async function fbCn(){try{if(!DB)throw 0;const r=DB.collection('appData').doc('cn');return await DB.runTransaction(async t=>{const x=await t.get(r),n=(x.exists?x.data().n:0)+1;t.set(r,{n});return n})}catch(e){if(e)fbErr('w',e,'عداد الطلبات');return uid()}}
+function fbSub(k){DB.collection('appData').doc(k).onSnapshot(s=>{
+ if(!s.metadata.fromCache)fbOk();
+ if(s.metadata.hasPendingWrites)return;
+ if(!s.exists){if(FS[k]===undefined)FS[k]=null;return}
+ const j=s.data().j;if(j===FS[k])return;
+ try{D[k]=JSON.parse(j)}catch(e){return fbErr('r',e,k)}
+ FS[k]=j;
+ if(k=='icon'||k=='appName'||k=='appNameEn')applyIcon();R()},e=>fbErr('r',e,k))}
+async function fbForce(){if(!DB)return toast('Firebase مش متصل: '+FBM);if(!confirm('هيتم رفع بيانات الجهاز ده (المنيو والاسعار والعروض والكوبونات والفروع والمشرفين...) للسحابة وتحل محل الموجود. متأكد؟'))return;toast('جاري الرفع...');
+ const src=OLD||D,ks=FBK.filter(k=>src[k]!==undefined);
+ const ok=await Promise.all(ks.map(k=>{let v=JSON.parse(JSON.stringify(src[k]));if(k=='rate')Object.values(v).forEach(r=>delete r.my);const j=JSON.stringify(v,noA),o=FS[k];FS[k]=j;D[k]=v;
+  return DB.collection('appData').doc(k).set({j,u:now()}).then(()=>1,e=>{FS[k]=o;fbErr('w',e,k);return 0})}));
+ if(ok.every(x=>x)){if(OLD){try{localStorage.removeItem('zr')}catch(e){}OLD=null}R();toast('تم رفع البيانات للسحابة ✓ وهتظهر للزباين فورا')}else toast('فشل الرفع، شوف رسالة الخطأ الحمرا فوق')}
+function ldS(n,cb){const e=document.createElement('script');e.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-'+n+'.js';e.onload=cb;e.onerror=()=>fbErr('r',{code:'sdk'});document.head.appendChild(e)}
+function fbInit(){if(typeof firebase!=='undefined')return fbInit0();ldS('app-compat',()=>ldS('firestore-compat',fbInit0))}
+function fbInit0(){try{
+ if(typeof firebase==='undefined')return fbErr('r',{code:'sdk'});
+ firebase.initializeApp(firebaseConfig);DB=firebase.firestore();
+ try{DB.settings({experimentalAutoDetectLongPolling:true,merge:true})}catch(e){}
+ FBK.forEach(fbSub);wq('bk_',a=>{D.bk=a.sort((x,y)=>y.ts-x.ts);R()});if(S.ph){const p=S.ph;S.ph='';setPh(p)}
+ setTimeout(()=>{if(!FBOK&&FBM[0]!='❌')fbErr('r',{code:'deadline-exceeded'})},12000)
+}catch(e){fbErr('r',e)}}
+// ---------- دخول المشرفين بـ Firebase Authentication
+const noA=(k,v)=>k=='admins'?[]:v;
+const needAuth=()=>new Promise((ok,no)=>{if(typeof firebase==='undefined'||!DB)return no();if(typeof firebase.auth==='function')return ok(firebase.auth());const e=document.createElement('script');e.src='https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js';e.onload=()=>ok(firebase.auth());e.onerror=no;document.head.appendChild(e)});
+let rolesOff=null;
+function dropAdm(){if(rolesOff){rolesOff();rolesOff=null}if(!S.adm)return;S.adm=null;S.un=0;S.cv=0;try{localStorage.removeItem('zr_adm')}catch(e){}R()}
+function watchRoles(){if(rolesOff||!isM())return;rolesOff=DB.collection('roles').onSnapshot(q=>{const a=q.docs.map(d=>({...d.data(),id:d.id}));D.admins=a.filter(x=>x.b=='main');D.branches.forEach(b=>{if(b.id!='main')b.admins=a.filter(x=>x.b==b.id)});R()},()=>{})}
+async function setAdm(u){const d=await DB.collection('roles').doc(u.uid).get();if(!d.exists){await firebase.auth().signOut();return null}const x=d.data();S.un=1;S.adm={b:x.b||'main',u:u.email,r:x.r};watchRoles();return S.adm}
+let authOn=0;
+const authWatch=setInterval(()=>{if(!DB||authOn)return;authOn=1;needAuth().then(a=>{clearInterval(authWatch);a.onAuthStateChanged(u=>{if(!u||!u.email)return dropAdm();setAdm(u).then(x=>{if(!x)dropAdm();else R()}).catch(()=>{})})}).catch(()=>{authOn=0})},500);
+login=async function(){const e=V('lu').trim(),p=V('lp');if(!e||!p)return toast('اكتب الايميل وكلمة السر');try{const a=await needAuth(),c=await a.signInWithEmailAndPassword(e,p),x=await setAdm(c.user);if(!x)return toast('الحساب ده مش مشرف');put('al_'+now()+uid(),{u:x.u,r:x.r,b:x.b,ts:now()});S.sub='';if(x.r=='main'){DB.collection('appData').doc('admins').delete().catch(()=>{});if(FS.branches)DB.collection('appData').doc('branches').set({j:JSON.stringify(D.branches,noA),u:now()}).catch(()=>{})}R()}catch(err){toast('الايميل او كلمة السر غلط، او مفيش نت')}};
+forgot=async function(){const e=V('lu').trim();if(!e)return toast('اكتب الايميل الاول');try{await(await needAuth()).sendPasswordResetEmail(e);toast('لو الايميل مسجل هيوصلك لينك تغيير كلمة السر')}catch(err){toast('اتأكد من الايميل والنت')}};
+logout=async function(){try{await(await needAuth()).signOut()}catch(e){}try{localStorage.removeItem('zr_adm');sessionStorage.setItem('zr_gate','1')}catch(e){}location.reload()};
+addAdm=async function(l,e,p,r){if(!isM())return toast('للمشرف الرئيسي بس');if(!e.includes('@')||p.length<8)return toast('اكتب ايميل صحيح وكلمة سر 8 حروف على الاقل');const br0=D.branches.find(b=>b.admins===l),b=br0&&br0.id!='main'?br0.id:'main';let app2;try{await needAuth();app2=firebase.initializeApp(firebaseConfig,'new'+now());const au=app2.auth();await au.setPersistence('none');const c=await au.createUserWithEmailAndPassword(e,p);await DB.collection('roles').doc(c.user.uid).set({u:e,r:r=='main'?'main':'n',b});toast('تمت اضافة المشرف')}catch(err){toast(err.code=='auth/email-already-in-use'?'الايميل ده مستخدم قبل كده':'المشرف ما اتضافش')}finally{if(app2)app2.delete()}};
+function delAdm(id){if(confirm('مسح المشرف؟'))DB.collection('roles').doc(id).delete().then(()=>toast('تم المسح'),()=>toast('ما اتمسحش'))}
+A.aadm=()=>{const l=(sc()=='main'?D.admins:br(sc()).admins)||[];return hd('اعدادات المشرفين')+`<div class="card"><select id="at"><option value="main">مشرف رئيسي</option><option value="n">مشرف عادي</option></select>${iu('au','ايميل المشرف','email')}${iu('aw','كلمة السر','password')}<button class="b" onclick="addAdm(sc()=='main'?D.admins:br(sc()).admins,V('au').trim(),V('aw'),V('at'))">اضافة مشرف</button></div>`+l.map(a=>`<div class="card">${E(a.u)} — ${a.r=='main'?'رئيسي':'عادي'}${a.u!=adm().u?`<button class="b r" onclick="delAdm('${E(a.id)}')">مسح</button>`:''}</div>`).join('')+allAdmView()};
+A.apass=()=>hd('تغيير كلمة السر')+`<div class="card">${iu('po','كلمة السر الحالية','password')}${iu('pn','كلمة السر الجديدة','password')}<button class="b" onclick="chPass()">حفظ</button></div>`;
+chPass=async function(){if(V('pn').length<8)return toast('كلمة السر الجديدة 8 حروف على الاقل');try{const u=(await needAuth()).currentUser;await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,V('po')));await u.updatePassword(V('pn'));toast('تم تغيير كلمة السر')}catch(e){toast('كلمة السر الحالية غلط')}};
+fpAsk=()=>{};
+try{applyIcon()}catch(e){console.error(e)}
+try{R()}catch(e){console.error(e)}
+const GF=(()=>{try{const v=sessionStorage.getItem('zr_gate');sessionStorage.removeItem('zr_gate');return v}catch(e){return 0}})();
+setTimeout(()=>{let done=null;if(!GF&&S.adm&&!ACC)done=()=>{closeG();go('me')};else if(!GF&&ACC&&!S.adm)done=()=>{D.cust={n:ACC.n,p:ACC.p};setPh(ACC.p);closeG();go('home');locAsk()};tapGo(done)},2200);
+
+try{fbInit()}catch(e){console.error(e)}
+locHas().then(h=>{if(h)geo(p=>{S.me=p;nearest();if(S.p=='loc'&&!sp)R()})});
+</script></body></html>
